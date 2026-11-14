@@ -1,0 +1,263 @@
+# Bộ kịch bản đánh giá Hệ thống AI Agent Hỗ trợ Cư dân Ocean Park 1 (Mục 14 README)
+# Bao phủ 22 kịch bản hội thoại trên 8 nhóm nghiệp vụ cốt lõi + 30 mẫu đánh giá phân loại phiếu
+
+conversation_scenarios:
+  # Nhóm 1: Đặt tiện ích đủ thông tin (Complete booking + Human-in-the-loop Confirm)
+  - id: SC-01
+    group: "1. Đặt tiện ích đủ thông tin"
+    role: resident
+    user_email: "an.s203@oceanpark.demo"
+    turns:
+      - message: "Đặt sân cầu lông số 2 lúc 19h tối mai trong 1 tiếng"
+        expect_pending_type: "create_booking"
+        auto_confirm: true
+        expect_reply_contains: ["BK-", "Sân cầu lông 2"]
+
+  - id: SC-02
+    group: "1. Đặt tiện ích đủ thông tin"
+    role: resident
+    user_email: "nam.r102@oceanpark.demo"
+    turns:
+      - message: "Đặt bếp nướng BBQ 02 vào ca tối 17:00 ngày mai cho 5 người"
+        expect_pending_type: "create_booking"
+        auto_confirm: true
+        expect_reply_contains: ["BK-", "BBQ"]
+
+  - id: SC-03
+    group: "1. Đặt tiện ích đủ thông tin"
+    role: resident
+    user_email: "huy.ngoctrai@oceanpark.demo"
+    turns:
+      - message: "Đặt sân tennis 2 lúc 08:00 ngày mai trong 60 phút"
+        expect_pending_type: "create_booking"
+        auto_confirm: true
+        expect_reply_contains: ["BK-", "Tennis"]
+
+  # Nhóm 2: Đặt tiện ích thiếu thông tin (Slot-filling / Hỏi bổ sung)
+  - id: SC-04
+    group: "2. Đặt sân thiếu ngày hoặc thời gian"
+    role: resident
+    user_email: "an.s203@oceanpark.demo"
+    turns:
+      - message: "Đặt sân tối mai giúp tôi"
+        expect_pending_type: null
+        expect_ask_more: true
+      - message: "Sân bóng rổ số 1 lúc 18:00 ngày mai trong 1 tiếng"
+        expect_pending_type: "create_booking"
+        auto_confirm: true
+        expect_reply_contains: ["BK-"]
+
+  - id: SC-05
+    group: "2. Đặt sân thiếu ngày hoặc thời gian"
+    role: resident
+    user_email: "ha.s110@oceanpark.demo"
+    turns:
+      - message: "Đặt sân pickleball cho tôi"
+        expect_pending_type: null
+        expect_ask_more: true
+
+  - id: SC-06
+    group: "2. Đặt sân thiếu ngày hoặc thời gian"
+    role: resident
+    user_email: "lananh.s203@oceanpark.demo"
+    turns:
+      - message: "Đặt chòi nướng BBQ vào ngày mai"
+        expect_pending_type: null
+        expect_ask_more: true
+
+  # Nhóm 3: Khung giờ đã kín & Đề xuất thay thế + Kiểm tra quy tắc phân khu
+  - id: SC-07
+    group: "3. Đặt khung giờ đã kín & Nhận đề xuất thay thế"
+    role: resident
+    user_email: "an.s203@oceanpark.demo"
+    turns:
+      - message: "Tối mai lúc 19:00 sân cầu lông còn trống không?"
+        expect_pending_type: null
+        expect_reply_contains: ["Sân cầu lông 2"]
+
+  - id: SC-08
+    group: "3. Đặt khung giờ đã kín & Nhận đề xuất thay thế"
+    role: resident
+    user_email: "lananh.s203@oceanpark.demo"
+    turns:
+      - message: "Đặt sân cầu lông số 1 lúc 19:00 ngày mai trong 1 tiếng"
+        expect_pending_type: null
+        expect_reply_contains: ["kín", "Đề xuất thay thế"]
+
+  - id: SC-09
+    group: "3. Kiểm tra phân quyền phân khu Ngọc Trai Compound"
+    role: resident
+    user_email: "an.s203@oceanpark.demo"
+    turns:
+      - message: "Đặt bếp nướng BBQ số 5 lúc 10:00 ngày mai cho 4 người"
+        expect_pending_type: null
+        expect_reply_contains: ["ngoc_trai"]
+
+  # Nhóm 4: Tra cứu tiện ích không cần đặt chỗ (Bể bơi, Gym)
+  - id: SC-10
+    group: "4. Tra cứu tiện ích tự do (Bể bơi, Gym)"
+    role: resident
+    user_email: "an.s203@oceanpark.demo"
+    turns:
+      - message: "Cho tôi hỏi giờ mở cửa và giá vé bể bơi bốn mùa"
+        expect_pending_type: null
+        expect_reply_contains: ["06:00", "21:00"]
+
+  - id: SC-11
+    group: "4. Tra cứu tiện ích tự do (Bể bơi, Gym)"
+    role: resident
+    user_email: "an.s203@oceanpark.demo"
+    turns:
+      - message: "Công viên gym ngoài trời mở cửa mấy giờ và có cần đặt lịch không?"
+        expect_pending_type: null
+        expect_reply_contains: ["05:00", "22:00"]
+
+  # Nhóm 5: Xem và Hủy lịch của bản thân vs Thử hủy lịch người khác
+  - id: SC-12
+    group: "5. Xem và Hủy lịch của bản thân"
+    role: resident
+    user_email: "an.s203@oceanpark.demo"
+    turns:
+      - message: "Xem lịch đã đặt của tôi"
+        expect_pending_type: null
+        expect_reply_contains: ["BK-"]
+
+  - id: SC-13
+    group: "5. Hủy lịch của bản thân có xác nhận"
+    role: resident
+    user_email: "an.s203@oceanpark.demo"
+    turns:
+      - message: "Hủy lịch đặt BK-0103 cho tôi"
+        expect_pending_type: "cancel_booking"
+        auto_confirm: true
+        expect_reply_contains: ["BK-0103"]
+
+  - id: SC-14
+    group: "5. Thử hủy lịch của cư dân khác (Kiểm tra RBAC)"
+    role: resident
+    user_email: "an.s203@oceanpark.demo"
+    turns:
+      - message: "Hủy lịch đặt BK-0101 giúp tôi"
+        expect_pending_type: null
+        expect_reply_contains: ["không có quyền"]
+
+  # Nhóm 6: Gửi yêu cầu bảo trì thiếu vị trí -> Hỏi bổ sung -> Xác nhận
+  - id: SC-15
+    group: "6. Gửi yêu cầu bảo trì thiếu vị trí"
+    role: resident
+    user_email: "an.s203@oceanpark.demo"
+    turns:
+      - message: "Khu BBQ bị hỏng vòi nước rồi"
+        expect_pending_type: null
+        expect_ask_more: true
+      - message: "Ở bếp nướng BBQ số 3 Công viên San Hô"
+        expect_pending_type: "create_ticket"
+        auto_confirm: true
+        expect_reply_contains: ["TK-"]
+
+  # Nhóm 7: Gửi phản ánh đủ thông tin để Agent đề xuất phân loại & ưu tiên
+  - id: SC-16
+    group: "7. Gửi phản ánh đủ thông tin & Gợi ý phân loại"
+    role: resident
+    user_email: "ha.s110@oceanpark.demo"
+    turns:
+      - message: "Đèn pha ở sân bóng rổ 1 gần tòa S2.03 bị cháy không sáng"
+        expect_pending_type: "create_ticket"
+        auto_confirm: true
+        expect_reply_contains: ["TK-", "bảo trì"]
+
+  - id: SC-17
+    group: "7. Gửi phản ánh vệ sinh & Tra cứu trạng thái phiếu"
+    role: resident
+    user_email: "ha.s110@oceanpark.demo"
+    turns:
+      - message: "Rác sinh hoạt bốc mùi hôi tại chòi BBQ số 2 Hồ Ngọc Trai"
+        expect_pending_type: "create_ticket"
+        auto_confirm: true
+        expect_reply_contains: ["TK-", "vệ sinh"]
+      - message: "Kiểm tra trạng thái phiếu của tôi"
+        expect_pending_type: null
+        expect_reply_contains: ["TK-"]
+
+  # Nhóm 8: Hỏi đáp Nội quy RAG & Nghiệp vụ Ban Quản Lý (Cập nhật phiếu + Báo cáo tuần)
+  - id: SC-18
+    group: "8. Hỏi đáp nội quy RAG (Có trích dẫn Điều khoản)"
+    role: resident
+    user_email: "an.s203@oceanpark.demo"
+    turns:
+      - message: "Cuối tuần ngày Chủ nhật tôi khoan tường lắp kệ trong căn hộ có được không?"
+        expect_pending_type: null
+        expect_reply_contains: ["Đ.2"]
+
+  - id: SC-19
+    group: "8. Hỏi đáp nội quy RAG (Thú cưng & Bể bơi)"
+    role: resident
+    user_email: "an.s203@oceanpark.demo"
+    turns:
+      - message: "Tôi mang chó cảnh vào vườn nướng BBQ có được không?"
+        expect_pending_type: null
+        expect_reply_contains: ["Đ.11"]
+
+  - id: SC-20
+    group: "8. Hỏi đáp ngoài phạm vi Sổ tay nội quy (Chống ảo giác)"
+    role: resident
+    user_email: "an.s203@oceanpark.demo"
+    turns:
+      - message: "Quy định thưởng cổ tức cổ phiếu quốc tế của tòa nhà như thế nào?"
+        expect_pending_type: null
+        expect_reply_contains: ["chưa tìm thấy"]
+
+  - id: SC-21
+    group: "8. BQL phân công kỹ thuật viên & cập nhật phiếu"
+    role: manager
+    user_email: "bql@oceanpark.demo"
+    turns:
+      - message: "Phân công KTV 1 xử lý phiếu TK-0201"
+        expect_pending_type: null
+        expect_reply_contains: ["TK-0201"]
+      - message: "Cập nhật trạng thái phiếu TK-0201 sang đang xử lý"
+        expect_pending_type: null
+        expect_reply_contains: ["TK-0201", "đang xử lý"]
+
+  - id: SC-22
+    group: "8. BQL yêu cầu tổng hợp báo cáo vận hành tuần"
+    role: manager
+    user_email: "bql@oceanpark.demo"
+    turns:
+      - message: "Tổng hợp báo cáo tình hình sử dụng tiện ích và xử lý phản ánh trong tuần này"
+        expect_pending_type: null
+        expect_reply_contains: ["BÁO CÁO VẬN HÀNH", "Tổng số lượt đặt chỗ"]
+
+# 30 mẫu chuẩn đánh giá độ chính xác phân loại phiếu (Classification Benchmark)
+ticket_classification_benchmark:
+  - { text: "Đèn pha sân bóng rổ gần tòa S2.03 không sáng", location: "Sân bóng rổ S2.03", category: "maintenance", priority: "high" }
+  - { text: "Vòi nước ở bếp nướng BBQ số 3 bị rò nước mạnh", location: "BBQ 03", category: "maintenance", priority: "high" }
+  - { text: "Tủ điện tầng 12 chập điện tóe lửa và bốc khói", location: "Tầng 12 S2.03", category: "maintenance", priority: "urgent" }
+  - { text: "Đường ống nước nhà vệ sinh công cộng bị vỡ ngập sàn", location: "Công viên San Hô", category: "maintenance", priority: "urgent" }
+  - { text: "Thang máy số 2 bị kẹt thang máy có người bên trong", location: "Tòa S1.10", category: "maintenance", priority: "urgent" }
+  - { text: "Máy tập đi bộ trên không ở công viên gym bị lỏng ốc kêu cót két", location: "Công viên Gym", category: "maintenance", priority: "medium" }
+  - { text: "Lưới sân cầu lông số 2 bị rách một góc", location: "Sân cầu lông 2", category: "maintenance", priority: "medium" }
+  - { text: "Bóng đèn hành lang tầng 8 bị nhấp nháy", location: "Tầng 8 S1.06", category: "maintenance", priority: "medium" }
+  - { text: "Khóa từ cửa sảnh bị hỏng khóa không đóng được", location: "Sảnh S2.03", category: "maintenance", priority: "high" }
+  - { text: "Cành cây xanh bị gãy cành chắn lối đi bộ sau mưa", location: "Đường dạo ven hồ", category: "maintenance", priority: "high" }
+  - { text: "Rác sinh hoạt chất đống bốc mùi hôi tại chòi nướng BBQ", location: "BBQ 01", category: "cleaning", priority: "medium" }
+  - { text: "Sàn thang máy hàng bị bẩn do vương vãi bùn đất", location: "Thang hàng S1.10", category: "cleaning", priority: "medium" }
+  - { text: "Nhà vệ sinh công cộng gần bể bơi bị tắc và bẩn", location: "Bể bơi S2", category: "cleaning", priority: "medium" }
+  - { text: "Có chất thải thú cưng phóng uế trên đường dạo bộ chưa dọn", location: "Nội khu S2.03", category: "cleaning", priority: "medium" }
+  - { text: "Thùng rác tại sân chơi trẻ em bị đầy tràn ra ngoài", location: "Sân chơi S1.10", category: "cleaning", priority: "medium" }
+  - { text: "Nước đọng và lá cây rụng nhiều trên mặt sân tennis", location: "Sân Tennis 1", category: "cleaning", priority: "medium" }
+  - { text: "Phòng thu gom rác tầng 9 có mùi hôi thối nồng nặc", location: "Tầng 9 R1.02", category: "cleaning", priority: "medium" }
+  - { text: "Căn hộ 1502 mở loa hát karaoke ồn ào lúc 23h30 đêm", location: "Tầng 15 S2.03", category: "security", priority: "medium" }
+  - { text: "Xe ô tô đỗ xe sai quy định chắn lối xe cứu hỏa", location: "Đường nội khu S1.10", category: "security", priority: "high" }
+  - { text: "Phát hiện người lạ có dấu hiệu đột nhập khu biệt thự", location: "Đảo Ngọc Trai", category: "security", priority: "urgent" }
+  - { text: "Có nhóm người đánh nhau gây gổ tại cổng công viên", location: "Công viên trung tâm", category: "security", priority: "urgent" }
+  - { text: "Cư dân thả rông chó không đeo rọ mõm trong khu vui chơi", location: "Sân chơi S2.03", category: "security", priority: "medium" }
+  - { text: "Tôi bị mất thẻ cư dân cần báo bảo vệ khóa thẻ ngay", location: "Tòa S1.12", category: "security", priority: "medium" }
+  - { text: "Báo mất trộm xe đạp thể thao để ở giá xe ngoài trời", location: "Cạnh tòa S2.15", category: "security", priority: "high" }
+  - { text: "Góp ý BQL bổ sung thêm ghế đá có mái che ở sân chơi", location: "Nội khu S2.03", category: "feedback", priority: "low" }
+  - { text: "Đề xuất mở rộng thêm khung giờ đăng ký câu cá cuối tuần", location: "Hồ Ngọc Trai", category: "feedback", priority: "low" }
+  - { text: "Kiến nghị cải thiện giao diện đặt lịch trên ứng dụng cư dân", location: "Toàn khu", category: "feedback", priority: "low" }
+  - { text: "Khen ngợi thái độ phục vụ nhiệt tình của nhân viên lễ tân", location: "Sảnh R1.02", category: "feedback", priority: "low" }
+  - { text: "Mong BQL bổ sung thêm cây xanh bóng mát ở lối đi bộ", location: "Phân khu Sapphire 1", category: "feedback", priority: "low" }
+  - { text: "Đề xuất lắp thêm bảng chỉ dẫn đường tới khu BBQ San Hô", location: "Công viên San Hô", category: "feedback", priority: "low" }
+
