@@ -1,0 +1,43 @@
+feature:
+  id: FT-06
+  name: "Tên chức năng mới (Tiếng Việt / English)"
+  status: draft # active | draft | deprecated
+  description: >-
+    Mô tả ngắn gọn mục tiêu và phạm vi nghiệp vụ của chức năng này.
+  fr_refs: [FR-XX]
+  nfr_refs: [NFR-XX]
+  tools: []
+  code_refs:
+    - backend/app/services/example_service.py
+
+use_cases:
+  - id: UC-11
+    name: "Tên Use Case"
+    actors: [Resident, AI Agent] # Resident | BQL | AI Agent
+    goal: "Mục tiêu nghiệp vụ của Use Case này."
+    user_stories:
+      - id: US-11.01
+        title: "Tiêu đề ngắn gọn của User Story"
+        story: >-
+          Là <vai trò>, tôi muốn <hành động>, để <giá trị mang lại>.
+        acceptance_criteria:
+          - id: AC-11.01.01
+            title: "Tiêu đề ngắn gọn của Acceptance Criteria"
+            rules: [FR-XX]
+            given: "Ngữ cảnh / điều kiện ban đầu"
+            when: "Hành động tác nhân thực hiện"
+            then: "Kết quả quan sát được / trạng thái hệ thống mong đợi"
+            test_cases:
+              - id: TC-11.01.01.01
+                title: "Luồng chính hợp lệ"
+                type: positive # positive | negative | boundary | security | concurrency | e2e
+                priority: P0   # P0 | P1 | P2
+                preconditions: "Điều kiện tiên quyết để chạy test"
+                steps:
+                  - "Bước 1: ..."
+                  - "Bước 2: ..."
+                expected: "Kết quả mong đợi cụ thể, có thể kiểm chứng được."
+                automation:
+                  layer: unit # unit | api | eval | manual
+                  ref: ""     # vd: backend/tests/test_system.py::test_xxx hoặc SC-XX
+                status: planned # implemented | planned | manual | deprecated

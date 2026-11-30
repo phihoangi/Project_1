@@ -1,0 +1,146 @@
+feature:
+  id: FT-01
+  name: "Xác thực, Phân quyền & Phiên làm việc (Auth & Session)"
+  status: active
+  description: >-
+    Quản lý đăng nhập/chuyển đổi tài khoản mô phỏng theo 2 vai trò (Cư dân gắn căn hộ và Ban quản lý),
+    cấp phát JWT, tiêm ngữ cảnh người dùng từ Server vào LangGraph Agent và kiểm soát phân quyền RBAC.
+  fr_refs: [FR-01, FR-02]
+  nfr_refs: [NFR-03, NFR-05]
+  tools: []
+  code_refs:
+    - backend/app/security.py
+    - backend/app/api/routes.py
+    - frontend/src/pages/Login.tsx
+
+use_cases:
+  - id: UC-01
+    name: "Đăng nhập / Chuyển đổi vai trò mô phỏng & Kiểm soát RBAC"
+    actors: [Resident, BQL]
+    goal: >-
+      Cho phép người dùng xác thực hoặc chuyển đổi nhanh tài khoản mô phỏng, đồng thời đảm bảo
+      mọi thao tác backend và AI Agent đều kiểm soát đúng vai trò và quyền sở hữu phiên.
+    user_stories:
+      - id: US-01.01
+        title: "Đăng nhập và chuyển đổi nhanh tài khoản mô phỏng"
+        story: >-
+          Là Cư dân hoặc Ban quản lý, tôi muốn đăng nhập hoặc chuyển nhanh tài khoản mô phỏng
+          để truy cập đúng giao diện và dữ liệu thuộc vai trò và căn hộ của mình.
+        acceptance_criteria:
+          - id: AC-01.01.01
+            title: "Đăng nhập bằng email và mật khẩu hợp lệ trả về JWT chứa đúng định danh"
+            rules: [FR-01, FR-02]
+            given: "Tài khoản mô phỏng hợp lệ tồn tại trong CSDL (vd: an.s203@oceanpark.demo / demo123)"
+            when: "Người dùng gửi yêu cầu POST /api/auth/login với email và mật khẩu"
+            then: >-
+              Hệ thống trả về access_token (JWT) và thông tin user kèm role, apartment_id, zone;
+              nếu sai mật khẩu hoặc email không tồn tại thì trả về HTTP 401.
+            test_cases:
+              - id: TC-01.01.01.01
+                title: "Đăng nhập tài khoản cư dân hợp lệ và giải mã JWT thành công"
+                type: positive
+                priority: P0
+                preconditions: "CSDL đã seed dữ liệu mẫu với tài khoản an.s203@oceanpark.demo"
+                steps:
+                  - "Gửi LoginRequest(email='an.s203@oceanpark.demo', password='demo123') tới login()"
+                  - "Gọi get_current_user() với Bearer token nhận được"
+                expected: "Nhận được access_token khác rỗng và user.role == 'resident'."
+                automation:
+                  layer: api
+                  ref: "backend/tests/test_system.py::test_api_rbac_and_chat_human_in_the_loop"
+                status: implemented
+
+              - id: TC-01.01.01.02
+                title: "Đăng nhập sai mật khẩu bị từ chối với HTTP 401"
+                type: negative
+                priority: P1
+                preconditions: "Tài khoản an.s203@oceanpark.demo tồn tại trong CSDL"
+                steps:
+                  - "Gửi POST /api/auth/login với email='an.s203@oceanpark.demo', password='wrong_password'"
+                expected: "Hệ thống trả về HTTP 401 Unauthorized cùng thông báo lỗi rõ ràng."
+                automation:
+                  layer: api
+                  ref: ""
+                status: planned
+
+          - id: AC-01.01.02
+            title: "Chuyển đổi nhanh tài khoản mô phỏng cập nhật đúng vai trò và phân khu"
+            rules: [FR-01]
+            given: "Danh sách tài khoản demo gồm cư dân (S1, S2, Ruby, Ngọc Trai) và BQL"
+            when: "Người dùng chọn tài khoản mới qua POST /api/auth/switch"
+            then: "Hệ thống cấp JWT mới gắn đúng user_id, role và phân khu (zone) của tài khoản vừa chọn."
+            test_cases:
+              - id: TC-01.01.02.01
+                title: "Chuyển nhanh từ tài khoản Cư dân sang tài khoản Ban quản lý"
+                type: positive
+                priority: P1
+                preconditions: "Đang ở màn hình Login hoặc đã đăng nhập tài khoản cư dân"
+                steps:
+                  - "Gọi GET /api/auth/demo-accounts để lấy id tài khoản BQL"
+                  - "Gọi POST /api/auth/switch với user_id của BQL"
+                  - "Gọi GET /api/auth/me với token mới"
+                expected: "Trả về token mới và thông tin user có role == 'manager'."
+                automation:
+                  layer: api
+                  ref: ""
+                status: planned
+
+      - id: US-01.02
+        title: "Kiểm soát phân quyền RBAC và bảo vệ ngữ cảnh phiên từ Server"
+        story: >-
+          Là Quản trị hệ thống, tôi muốn backend và AI Agent luôn lấy danh tính từ JWT phía Server
+          và kiểm tra vai trò để ngăn cư dân thực hiện thao tác đặc quyền của BQL hoặc xem dữ liệu người khác.
+        acceptance_criteria:
+          - id: AC-01.02.01
+            title: "Cư dân bị chặn truy cập các API và công cụ dành riêng cho BQL"
+            rules: [FR-02, NFR-03]
+            given: "Người dùng đăng nhập với vai trò resident"
+            when: "Người dùng gọi endpoint yêu cầu require_role('manager') hoặc công cụ BQL"
+            then: "Hệ thống từ chối thực thi với HTTP 403 Forbidden hoặc mã lỗi FORBIDDEN_ROLE."
+            test_cases:
+              - id: TC-01.02.01.01
+                title: "Guard require_role('manager') chặn tài khoản resident với HTTP 403"
+                type: security
+                priority: P0
+                preconditions: "Người dùng đã xác thực với role='resident'"
+                steps:
+                  - "Thực thi dependency require_role('manager')(user=resident_user)"
+                expected: "Phát sinh HTTPException với status_code == 403."
+                automation:
+                  layer: api
+                  ref: "backend/tests/test_system.py::test_api_rbac_and_chat_human_in_the_loop"
+                status: implemented
+
+              - id: TC-01.02.01.02
+                title: "Service assign_ticket từ chối khi người gọi là resident"
+                type: security
+                priority: P0
+                preconditions: "Tồn tại phiếu bảo trì trong CSDL và tài khoản resident"
+                steps:
+                  - "Gọi ticket_service.assign_ticket(db, resident, ticket_code, technician_id=1)"
+                expected: "Trả về ok == False và error_code == 'FORBIDDEN_ROLE'."
+                automation:
+                  layer: unit
+                  ref: "backend/tests/test_system.py::test_ticket_workflow_and_transitions"
+                status: implemented
+
+          - id: AC-01.02.02
+            title: "Bảo vệ lịch sử phiên hội thoại theo quyền sở hữu"
+            rules: [FR-02, NFR-03]
+            given: "Cư dân A có một phiên hội thoại thread_id đã lưu trong conversation_logs"
+            when: "Cư dân B (role='resident', khác user_id) gọi GET /api/chat/threads/{thread_id}"
+            then: "Hệ thống từ chối truy cập với HTTP 403 Forbidden."
+            test_cases:
+              - id: TC-01.02.02.01
+                title: "Cư dân B không được xem lịch sử hội thoại của Cư dân A"
+                type: security
+                priority: P1
+                preconditions: "Cư dân A đã tạo tối thiểu 1 tin nhắn trong thread T1"
+                steps:
+                  - "Đăng nhập với tài khoản Cư dân B"
+                  - "Gửi GET /api/chat/threads/T1 bằng JWT của Cư dân B"
+                expected: "Trả về HTTP 403 Forbidden."
+                automation:
+                  layer: api
+                  ref: ""
+                status: planned

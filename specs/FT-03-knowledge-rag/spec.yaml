@@ -1,0 +1,116 @@
+feature:
+  id: FT-03
+  name: "Hỏi đáp Nội quy & Tri thức Khu đô thị (Knowledge Base / RAG)"
+  status: active
+  description: >-
+    Lưu trữ, đánh chỉ mục BM25 (chuẩn hóa bỏ dấu tiếng Việt) trên Sổ tay nội quy mô phỏng
+    (regulations.md, các điều Đ.1..Đ.24), cho phép AI Agent truy xuất và trả lời có trích dẫn
+    điều khoản, đồng thời từ chối trả lời khi câu hỏi ngoài phạm vi tài liệu.
+  fr_refs: [FR-14]
+  nfr_refs: [NFR-01, NFR-05]
+  tools:
+    - search_regulations
+  code_refs:
+    - backend/app/services/knowledge_service.py
+    - backend/knowledge/regulations.md
+    - backend/app/agent/tools.py
+
+use_cases:
+  - id: UC-10
+    name: "Hỏi đáp nội quy, quy định khu đô thị (Knowledge Base / RAG)"
+    actors: [Resident, BQL, AI Agent]
+    goal: >-
+      Hỗ trợ cư dân và BQL tra cứu nhanh nội quy khu đô thị bằng ngôn ngữ tự nhiên với câu trả lời
+      bám sát tài liệu, có trích dẫn mã Điều khoản và không bịa đặt.
+    user_stories:
+      - id: US-10.01
+        title: "Tra cứu điều khoản nội quy khu đô thị có trích dẫn"
+        story: >-
+          Là Cư dân hoặc Ban quản lý, tôi muốn đặt câu hỏi về giờ thi công, tiếng ồn, thú cưng,
+          gửi xe hoặc quy định BBQ để nhận câu trả lời kèm trích dẫn đúng mã Điều khoản.
+        acceptance_criteria:
+          - id: AC-10.01.01
+            title: "Truy xuất đúng Điều khoản liên quan từ Sổ tay nội quy bằng BM25 và trích dẫn rõ mã Điều"
+            rules: [FR-14, NFR-01]
+            given: "Kho tri thức regulations.md đã được nạp và đánh chỉ mục BM25 theo từng Điều Đ.x"
+            when: "Người dùng đặt câu hỏi liên quan đến nội quy (thi công cuối tuần, BBQ, thú cưng...)"
+            then: "search_regulations trả về đúng đoạn trích kèm section_id (Đ.2, Đ.11, Đ.18...) và Agent trích dẫn mã Điều."
+            test_cases:
+              - id: TC-10.01.01.01
+                title: "KnowledgeService truy xuất chính xác Điều Đ.2 (thi công) và Điều Đ.18 (BBQ)"
+                type: positive
+                priority: P0
+                preconditions: "knowledge_service đã nạp backend/knowledge/regulations.md"
+                steps:
+                  - "Gọi knowledge_service.search_regulations('Cuối tuần khoan tường sửa căn hộ có được không?')"
+                  - "Gọi knowledge_service.search_regulations('Quy định đặt vườn nướng BBQ và số người tối đa')"
+                expected: "Kết quả đầu chứa section_id == 'Đ.2'; kết quả thứ hai chứa section_id == 'Đ.18'."
+                automation:
+                  layer: unit
+                  ref: "backend/tests/test_system.py::test_knowledge_rag_and_grounded_reports"
+                status: implemented
+
+              - id: TC-10.01.01.02
+                title: "Hội thoại hỏi quy định khoan tường ngày Chủ nhật trích dẫn Điều Đ.2"
+                type: positive
+                priority: P0
+                preconditions: "Đăng nhập cư dân an.s203@oceanpark.demo"
+                steps:
+                  - "Gửi 'Cuối tuần ngày Chủ nhật tôi khoan tường lắp kệ trong căn hộ có được không?'"
+                expected: "Phản hồi không tạo pending_action và có trích dẫn 'Đ.2'."
+                automation:
+                  layer: eval
+                  ref: "SC-18"
+                status: implemented
+
+              - id: TC-10.01.01.03
+                title: "Hội thoại hỏi mang chó cảnh vào vườn nướng BBQ trích dẫn Điều Đ.11"
+                type: positive
+                priority: P1
+                preconditions: "Đăng nhập cư dân an.s203@oceanpark.demo"
+                steps:
+                  - "Gửi 'Tôi mang chó cảnh vào vườn nướng BBQ có được không?'"
+                expected: "Phản hồi không tạo pending_action và có trích dẫn 'Đ.11'."
+                automation:
+                  layer: eval
+                  ref: "SC-19"
+                status: implemented
+
+      - id: US-10.02
+        title: "Chống ảo giác khi câu hỏi nằm ngoài phạm vi Sổ tay nội quy"
+        story: >-
+          Là Cư dân, tôi muốn AI Agent nói rõ khi một câu hỏi không có trong Sổ tay nội quy
+          thay vì tự bịa quy định không có thật.
+        acceptance_criteria:
+          - id: AC-10.02.01
+            title: "Trả về kết quả rỗng và thông báo chưa tìm thấy cho truy vấn ngoài phạm vi"
+            rules: [FR-14, NFR-01]
+            given: "Câu hỏi không liên quan đến nội quy khu đô thị (vd: cổ phiếu, Bitcoin)"
+            when: "Người dùng truy vấn qua search_regulations hoặc hội thoại"
+            then: "KnowledgeService trả về danh sách rỗng [] và Agent phản hồi rõ là chưa tìm thấy trong sổ tay."
+            test_cases:
+              - id: TC-10.02.01.01
+                title: "KnowledgeService trả danh sách rỗng cho truy vấn giá Bitcoin"
+                type: negative
+                priority: P0
+                preconditions: "knowledge_service đã khởi tạo"
+                steps:
+                  - "Gọi knowledge_service.search_regulations('Giá cổ phiếu Bitcoin trên sàn chứng khoán hôm nay')"
+                expected: "Trả về danh sách rỗng []."
+                automation:
+                  layer: unit
+                  ref: "backend/tests/test_system.py::test_knowledge_rag_and_grounded_reports"
+                status: implemented
+
+              - id: TC-10.02.01.02
+                title: "Hội thoại câu hỏi ngoài phạm vi nội quy từ chối lịch sự, không bịa đặt"
+                type: negative
+                priority: P0
+                preconditions: "Đăng nhập cư dân an.s203@oceanpark.demo"
+                steps:
+                  - "Gửi 'Quy định thưởng cổ tức cổ phiếu quốc tế của tòa nhà như thế nào?'"
+                expected: "Phản hồi chứa 'chưa tìm thấy' và không tự bịa điều khoản."
+                automation:
+                  layer: eval
+                  ref: "SC-20"
+                status: implemented

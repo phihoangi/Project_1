@@ -1,0 +1,1740 @@
+{
+  "summary": {
+    "features": 5,
+    "use_cases": 10,
+    "user_stories": 18,
+    "acceptance_criteria": 27,
+    "test_cases": 57,
+    "ac_with_tc": 27,
+    "tc_implemented": 50
+  },
+  "features": [
+    {
+      "id": "FT-01",
+      "name": "Xác thực, Phân quyền & Phiên làm việc (Auth & Session)",
+      "status": "active",
+      "file": "specs/FT-01-auth-session/spec.yaml",
+      "use_cases": [
+        "UC-01"
+      ]
+    },
+    {
+      "id": "FT-02",
+      "name": "Quản lý & Đặt tiện ích (Amenity & Booking)",
+      "status": "active",
+      "file": "specs/FT-02-amenity-booking/spec.yaml",
+      "use_cases": [
+        "UC-02",
+        "UC-03",
+        "UC-04",
+        "UC-07"
+      ]
+    },
+    {
+      "id": "FT-03",
+      "name": "Hỏi đáp Nội quy & Tri thức Khu đô thị (Knowledge Base / RAG)",
+      "status": "active",
+      "file": "specs/FT-03-knowledge-rag/spec.yaml",
+      "use_cases": [
+        "UC-10"
+      ]
+    },
+    {
+      "id": "FT-04",
+      "name": "Bảo trì & Phản ánh Sự cố (Maintenance & Tickets)",
+      "status": "active",
+      "file": "specs/FT-04-maintenance-tickets/spec.yaml",
+      "use_cases": [
+        "UC-05",
+        "UC-06",
+        "UC-08"
+      ]
+    },
+    {
+      "id": "FT-05",
+      "name": "Thống kê & Báo cáo Vận hành (Analytics & Reporting)",
+      "status": "active",
+      "file": "specs/FT-05-operational-reporting/spec.yaml",
+      "use_cases": [
+        "UC-09"
+      ]
+    }
+  ],
+  "use_cases": [
+    {
+      "id": "UC-01",
+      "feature_id": "FT-01",
+      "name": "Đăng nhập / Chuyển đổi vai trò mô phỏng & Kiểm soát RBAC",
+      "actors": [
+        "Resident",
+        "BQL"
+      ],
+      "user_stories": [
+        "US-01.01",
+        "US-01.02"
+      ]
+    },
+    {
+      "id": "UC-02",
+      "feature_id": "FT-02",
+      "name": "Tra cứu thông tin tiện ích & Kiểm tra lịch trống qua AI Agent",
+      "actors": [
+        "Resident",
+        "BQL",
+        "AI Agent"
+      ],
+      "user_stories": [
+        "US-02.01",
+        "US-02.02"
+      ]
+    },
+    {
+      "id": "UC-03",
+      "feature_id": "FT-02",
+      "name": "Đặt tiện ích qua hội thoại AI Agent",
+      "actors": [
+        "Resident",
+        "AI Agent"
+      ],
+      "user_stories": [
+        "US-03.01",
+        "US-03.02",
+        "US-03.03"
+      ]
+    },
+    {
+      "id": "UC-04",
+      "feature_id": "FT-02",
+      "name": "Xem và Hủy lịch đặt tiện ích cá nhân",
+      "actors": [
+        "Resident",
+        "AI Agent"
+      ],
+      "user_stories": [
+        "US-04.01",
+        "US-04.02"
+      ]
+    },
+    {
+      "id": "UC-07",
+      "feature_id": "FT-02",
+      "name": "Quản lý & Giám sát lịch đặt tiện ích toàn khu (BQL)",
+      "actors": [
+        "BQL"
+      ],
+      "user_stories": [
+        "US-07.01"
+      ]
+    },
+    {
+      "id": "UC-10",
+      "feature_id": "FT-03",
+      "name": "Hỏi đáp nội quy, quy định khu đô thị (Knowledge Base / RAG)",
+      "actors": [
+        "Resident",
+        "BQL",
+        "AI Agent"
+      ],
+      "user_stories": [
+        "US-10.01",
+        "US-10.02"
+      ]
+    },
+    {
+      "id": "UC-05",
+      "feature_id": "FT-04",
+      "name": "Gửi yêu cầu bảo trì / phản ánh qua AI Agent",
+      "actors": [
+        "Resident",
+        "AI Agent"
+      ],
+      "user_stories": [
+        "US-05.01",
+        "US-05.02"
+      ]
+    },
+    {
+      "id": "UC-06",
+      "feature_id": "FT-04",
+      "name": "Theo dõi trạng thái phiếu yêu cầu cá nhân",
+      "actors": [
+        "Resident",
+        "AI Agent"
+      ],
+      "user_stories": [
+        "US-06.01"
+      ]
+    },
+    {
+      "id": "UC-08",
+      "feature_id": "FT-04",
+      "name": "Tiếp nhận, phân công kỹ thuật viên & Cập nhật phiếu (BQL)",
+      "actors": [
+        "BQL",
+        "AI Agent"
+      ],
+      "user_stories": [
+        "US-08.01"
+      ]
+    },
+    {
+      "id": "UC-09",
+      "feature_id": "FT-05",
+      "name": "Xem thống kê & Tạo báo cáo vận hành nháp với AI (BQL)",
+      "actors": [
+        "BQL",
+        "AI Agent"
+      ],
+      "user_stories": [
+        "US-09.01",
+        "US-09.02"
+      ]
+    }
+  ],
+  "user_stories": [
+    {
+      "id": "US-01.01",
+      "uc_id": "UC-01",
+      "feature_id": "FT-01",
+      "title": "Đăng nhập và chuyển đổi nhanh tài khoản mô phỏng",
+      "story": "Là Cư dân hoặc Ban quản lý, tôi muốn đăng nhập hoặc chuyển nhanh tài khoản mô phỏng để truy cập đúng giao diện và dữ liệu thuộc vai trò và căn hộ của mình.",
+      "acceptance_criteria": [
+        "AC-01.01.01",
+        "AC-01.01.02"
+      ]
+    },
+    {
+      "id": "US-01.02",
+      "uc_id": "UC-01",
+      "feature_id": "FT-01",
+      "title": "Kiểm soát phân quyền RBAC và bảo vệ ngữ cảnh phiên từ Server",
+      "story": "Là Quản trị hệ thống, tôi muốn backend và AI Agent luôn lấy danh tính từ JWT phía Server và kiểm tra vai trò để ngăn cư dân thực hiện thao tác đặc quyền của BQL hoặc xem dữ liệu người khác.",
+      "acceptance_criteria": [
+        "AC-01.02.01",
+        "AC-01.02.02"
+      ]
+    },
+    {
+      "id": "US-02.01",
+      "uc_id": "UC-02",
+      "feature_id": "FT-02",
+      "title": "Tra cứu danh mục tiện ích, giờ mở cửa và quy tắc sử dụng",
+      "story": "Là Cư dân, tôi muốn hỏi AI Agent thông tin về các tiện ích (sân thể thao, BBQ, bể bơi, gym) để nắm rõ giờ mở cửa, biểu phí và việc tiện ích đó có cần đặt trước hay không.",
+      "acceptance_criteria": [
+        "AC-02.01.01"
+      ]
+    },
+    {
+      "id": "US-02.02",
+      "uc_id": "UC-02",
+      "feature_id": "FT-02",
+      "title": "Kiểm tra lịch trống theo khung giờ và nhận đề xuất thay thế khi kín",
+      "story": "Là Cư dân, tôi muốn kiểm tra xem sân/bếp vào khung giờ mong muốn có còn trống không và nhận gợi ý sân hoặc giờ khác nếu đã có người đặt.",
+      "acceptance_criteria": [
+        "AC-02.02.01",
+        "AC-02.02.02"
+      ]
+    },
+    {
+      "id": "US-03.01",
+      "uc_id": "UC-03",
+      "feature_id": "FT-02",
+      "title": "Đặt tiện ích đủ thông tin kèm bước xác nhận Human-in-the-loop",
+      "story": "Là Cư dân, tôi muốn cung cấp đầy đủ thông tin đặt sân/BBQ, xem bảng tóm tắt xác nhận rồi mới ghi nhận chính thức vào CSDL để tránh đặt nhầm.",
+      "acceptance_criteria": [
+        "AC-03.01.01"
+      ]
+    },
+    {
+      "id": "US-03.02",
+      "uc_id": "UC-03",
+      "feature_id": "FT-02",
+      "title": "Thu thập thông tin đặt lịch còn thiếu qua hội thoại nhiều lượt",
+      "story": "Là Cư dân, khi tôi nhập yêu cầu đặt sân/BBQ còn thiếu loại sân, ngày, giờ hoặc số người, tôi muốn AI Agent hỏi bổ sung từng mục thay vì tự đoán hoặc báo lỗi khó hiểu.",
+      "acceptance_criteria": [
+        "AC-03.02.01"
+      ]
+    },
+    {
+      "id": "US-03.03",
+      "uc_id": "UC-03",
+      "feature_id": "FT-02",
+      "title": "Thực thi nghiêm ngặt quy tắc nghiệp vụ đặt chỗ và an toàn đồng thời",
+      "story": "Là Ban quản lý, tôi muốn Backend luôn kiểm tra toàn bộ quy tắc R-01..R-07 và khóa giao dịch khi tạo lịch đặt để đảm bảo công bằng và không bao giờ xảy ra trùng lịch.",
+      "acceptance_criteria": [
+        "AC-03.03.01",
+        "AC-03.03.02",
+        "AC-03.03.03",
+        "AC-03.03.04"
+      ]
+    },
+    {
+      "id": "US-04.01",
+      "uc_id": "UC-04",
+      "feature_id": "FT-02",
+      "title": "Tra cứu danh sách lịch đặt cá nhân",
+      "story": "Là Cư dân, tôi muốn hỏi AI Agent hoặc mở mục Lịch của tôi để xem tất cả lịch đặt tiện ích thuộc tài khoản của mình.",
+      "acceptance_criteria": [
+        "AC-04.01.01"
+      ]
+    },
+    {
+      "id": "US-04.02",
+      "uc_id": "UC-04",
+      "feature_id": "FT-02",
+      "title": "Hủy lịch đặt cá nhân có xác nhận và kiểm soát quyền sở hữu",
+      "story": "Là Cư dân, tôi muốn hủy lịch đặt của chính mình khi thay đổi kế hoạch, đồng thời hệ thống phải chặn mọi nỗ lực hủy lịch của cư dân khác.",
+      "acceptance_criteria": [
+        "AC-04.02.01",
+        "AC-04.02.02"
+      ]
+    },
+    {
+      "id": "US-07.01",
+      "uc_id": "UC-07",
+      "feature_id": "FT-02",
+      "title": "Giám sát và lọc danh sách lịch đặt toàn khu đô thị",
+      "story": "Là Ban quản lý, tôi muốn xem toàn bộ lịch đặt tiện ích và lọc theo ngày, tiện ích, trạng thái để nắm bắt mật độ sử dụng thực tế.",
+      "acceptance_criteria": [
+        "AC-07.01.01"
+      ]
+    },
+    {
+      "id": "US-10.01",
+      "uc_id": "UC-10",
+      "feature_id": "FT-03",
+      "title": "Tra cứu điều khoản nội quy khu đô thị có trích dẫn",
+      "story": "Là Cư dân hoặc Ban quản lý, tôi muốn đặt câu hỏi về giờ thi công, tiếng ồn, thú cưng, gửi xe hoặc quy định BBQ để nhận câu trả lời kèm trích dẫn đúng mã Điều khoản.",
+      "acceptance_criteria": [
+        "AC-10.01.01"
+      ]
+    },
+    {
+      "id": "US-10.02",
+      "uc_id": "UC-10",
+      "feature_id": "FT-03",
+      "title": "Chống ảo giác khi câu hỏi nằm ngoài phạm vi Sổ tay nội quy",
+      "story": "Là Cư dân, tôi muốn AI Agent nói rõ khi một câu hỏi không có trong Sổ tay nội quy thay vì tự bịa quy định không có thật.",
+      "acceptance_criteria": [
+        "AC-10.02.01"
+      ]
+    },
+    {
+      "id": "US-05.01",
+      "uc_id": "UC-05",
+      "feature_id": "FT-04",
+      "title": "Hỏi bổ sung thông tin sự cố còn thiếu và tạo phiếu có xác nhận",
+      "story": "Là Cư dân, tôi muốn báo sự cố bằng câu nói ngắn gọn; nếu thiếu vị trí thì AI Agent hỏi thêm và hiển thị phiếu tóm tắt để tôi xác nhận trước khi gửi lên BQL.",
+      "acceptance_criteria": [
+        "AC-05.01.01",
+        "AC-05.01.02"
+      ]
+    },
+    {
+      "id": "US-05.02",
+      "uc_id": "UC-05",
+      "feature_id": "FT-04",
+      "title": "Tự động gợi ý phân loại và mức độ ưu tiên sự cố",
+      "story": "Là Ban quản lý, tôi muốn hệ thống tự động gợi ý phân loại và mức ưu tiên (đặc biệt gắn 'urgent' cho sự cố cháy nổ/chập điện/ngập/kẹt thang máy) để ưu tiên xử lý nhanh.",
+      "acceptance_criteria": [
+        "AC-05.02.01"
+      ]
+    },
+    {
+      "id": "US-06.01",
+      "uc_id": "UC-06",
+      "feature_id": "FT-04",
+      "title": "Tra cứu danh sách và trạng thái phiếu cá nhân",
+      "story": "Là Cư dân, tôi muốn kiểm tra trạng thái các phiếu mình đã gửi qua hội thoại hoặc màn hình Phiếu của tôi để biết BQL đã tiếp nhận hay hoàn thành chưa.",
+      "acceptance_criteria": [
+        "AC-06.01.01"
+      ]
+    },
+    {
+      "id": "US-08.01",
+      "uc_id": "UC-08",
+      "feature_id": "FT-04",
+      "title": "Phân công kỹ thuật viên và cập nhật trạng thái phiếu theo luồng hợp lệ",
+      "story": "Là Ban quản lý, tôi muốn phân công kỹ thuật viên xử lý phiếu và cập nhật tiến độ (new -> acknowledged -> in_progress -> done -> closed) để kiểm soát chất lượng dịch vụ.",
+      "acceptance_criteria": [
+        "AC-08.01.01",
+        "AC-08.01.02"
+      ]
+    },
+    {
+      "id": "US-09.01",
+      "uc_id": "UC-09",
+      "feature_id": "FT-05",
+      "title": "Truy vấn số liệu thống kê vận hành chính xác từ CSDL",
+      "story": "Là Ban quản lý, tôi muốn xem số liệu thống kê lịch đặt tiện ích và phiếu sự cố trong một khoảng thời gian bất kỳ khớp tuyệt đối với dữ liệu trong CSDL.",
+      "acceptance_criteria": [
+        "AC-09.01.01"
+      ]
+    },
+    {
+      "id": "US-09.02",
+      "uc_id": "UC-09",
+      "feature_id": "FT-05",
+      "title": "Sinh báo cáo vận hành nháp bằng AI, chỉnh sửa và duyệt",
+      "story": "Là Ban quản lý, tôi muốn yêu cầu AI tạo bản báo cáo vận hành nháp từ số liệu đã tính, chỉnh sửa nội dung Markdown nếu cần và bấm duyệt lưu chính thức.",
+      "acceptance_criteria": [
+        "AC-09.02.01"
+      ]
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC-01.01.01",
+      "us_id": "US-01.01",
+      "uc_id": "UC-01",
+      "feature_id": "FT-01",
+      "title": "Đăng nhập bằng email và mật khẩu hợp lệ trả về JWT chứa đúng định danh",
+      "rules": [
+        "FR-01",
+        "FR-02"
+      ],
+      "given": "Tài khoản mô phỏng hợp lệ tồn tại trong CSDL (vd: an.s203@oceanpark.demo / demo123)",
+      "when": "Người dùng gửi yêu cầu POST /api/auth/login với email và mật khẩu",
+      "then": "Hệ thống trả về access_token (JWT) và thông tin user kèm role, apartment_id, zone; nếu sai mật khẩu hoặc email không tồn tại thì trả về HTTP 401.",
+      "test_cases": [
+        "TC-01.01.01.01",
+        "TC-01.01.01.02"
+      ]
+    },
+    {
+      "id": "AC-01.01.02",
+      "us_id": "US-01.01",
+      "uc_id": "UC-01",
+      "feature_id": "FT-01",
+      "title": "Chuyển đổi nhanh tài khoản mô phỏng cập nhật đúng vai trò và phân khu",
+      "rules": [
+        "FR-01"
+      ],
+      "given": "Danh sách tài khoản demo gồm cư dân (S1, S2, Ruby, Ngọc Trai) và BQL",
+      "when": "Người dùng chọn tài khoản mới qua POST /api/auth/switch",
+      "then": "Hệ thống cấp JWT mới gắn đúng user_id, role và phân khu (zone) của tài khoản vừa chọn.",
+      "test_cases": [
+        "TC-01.01.02.01"
+      ]
+    },
+    {
+      "id": "AC-01.02.01",
+      "us_id": "US-01.02",
+      "uc_id": "UC-01",
+      "feature_id": "FT-01",
+      "title": "Cư dân bị chặn truy cập các API và công cụ dành riêng cho BQL",
+      "rules": [
+        "FR-02",
+        "NFR-03"
+      ],
+      "given": "Người dùng đăng nhập với vai trò resident",
+      "when": "Người dùng gọi endpoint yêu cầu require_role('manager') hoặc công cụ BQL",
+      "then": "Hệ thống từ chối thực thi với HTTP 403 Forbidden hoặc mã lỗi FORBIDDEN_ROLE.",
+      "test_cases": [
+        "TC-01.02.01.01",
+        "TC-01.02.01.02"
+      ]
+    },
+    {
+      "id": "AC-01.02.02",
+      "us_id": "US-01.02",
+      "uc_id": "UC-01",
+      "feature_id": "FT-01",
+      "title": "Bảo vệ lịch sử phiên hội thoại theo quyền sở hữu",
+      "rules": [
+        "FR-02",
+        "NFR-03"
+      ],
+      "given": "Cư dân A có một phiên hội thoại thread_id đã lưu trong conversation_logs",
+      "when": "Cư dân B (role='resident', khác user_id) gọi GET /api/chat/threads/{thread_id}",
+      "then": "Hệ thống từ chối truy cập với HTTP 403 Forbidden.",
+      "test_cases": [
+        "TC-01.02.02.01"
+      ]
+    },
+    {
+      "id": "AC-02.01.01",
+      "us_id": "US-02.01",
+      "uc_id": "UC-02",
+      "feature_id": "FT-02",
+      "title": "Tra cứu tiện ích phục vụ tự do (không cần đặt trước) trả đúng giờ mở cửa và chặn đặt sân",
+      "rules": [
+        "FR-03",
+        "R-09",
+        "NFR-01"
+      ],
+      "given": "Tiện ích có requires_booking = false (Bể bơi bốn mùa, Công viên Gym ngoài trời)",
+      "when": "Cư dân hỏi thông tin qua Agent hoặc cố gọi create_booking cho tài nguyên đó",
+      "then": "Tra cứu trả đúng giờ mở cửa và thông báo phục vụ tự do; nếu cố tạo lịch đặt thì BookingService từ chối với mã lỗi BOOKING_NOT_REQUIRED.",
+      "test_cases": [
+        "TC-02.01.01.01",
+        "TC-02.01.01.02",
+        "TC-02.01.01.03"
+      ]
+    },
+    {
+      "id": "AC-02.02.01",
+      "us_id": "US-02.02",
+      "uc_id": "UC-02",
+      "feature_id": "FT-02",
+      "title": "Kiểm tra lịch trống trả đúng danh sách tài nguyên trống từ CSDL",
+      "rules": [
+        "FR-04",
+        "NFR-01"
+      ],
+      "given": "Sân cầu lông 1 đã có booking khung 19:00–20:00 ngày mai, Sân cầu lông 2 còn trống",
+      "when": "Cư dân hỏi tình trạng sân cầu lông lúc 19:00 tối mai",
+      "then": "Agent gọi check_availability và thông báo Sân cầu lông 2 đang trống.",
+      "test_cases": [
+        "TC-02.02.01.01"
+      ]
+    },
+    {
+      "id": "AC-02.02.02",
+      "us_id": "US-02.02",
+      "uc_id": "UC-02",
+      "feature_id": "FT-02",
+      "title": "Khi tài nguyên đã kín trong khung giờ yêu cầu, từ chối và trả về phương án thay thế",
+      "rules": [
+        "FR-04",
+        "R-01"
+      ],
+      "given": "Tài nguyên yêu cầu đã có booking trạng thái confirmed trùng khung giờ",
+      "when": "Cư dân yêu cầu đặt đúng tài nguyên và khung giờ đó",
+      "then": "Hệ thống trả về lỗi CONFLICT kèm danh sách alternatives (sân khác hoặc khung giờ lân cận).",
+      "test_cases": [
+        "TC-02.02.02.01",
+        "TC-02.02.02.02"
+      ]
+    },
+    {
+      "id": "AC-03.01.01",
+      "us_id": "US-03.01",
+      "uc_id": "UC-03",
+      "feature_id": "FT-02",
+      "title": "Bắt buộc tạm dừng bằng ConfirmCard trước khi tạo booking và chỉ lưu khi cư dân đồng ý",
+      "rules": [
+        "FR-05",
+        "FR-06",
+        "NFR-02"
+      ],
+      "given": "Cư dân gửi yêu cầu đặt sân/BBQ có đầy đủ tài nguyên, ngày, giờ, thời lượng/số người hợp lệ",
+      "when": "Agent gọi tool create_booking và cư dân phản hồi xác nhận (hoặc từ chối)",
+      "then": "Lượt đầu trả về pending_action (action_type='create_booking') chưa ghi DB; khi approved=true hệ thống ghi DB và trả mã đặt chỗ BK-xxxx; khi approved=false thì hủy thao tác.",
+      "test_cases": [
+        "TC-03.01.01.01",
+        "TC-03.01.01.02",
+        "TC-03.01.01.03",
+        "TC-03.01.01.04",
+        "TC-03.01.01.05"
+      ]
+    },
+    {
+      "id": "AC-03.02.01",
+      "us_id": "US-03.02",
+      "uc_id": "UC-03",
+      "feature_id": "FT-02",
+      "title": "Agent hỏi bổ sung khi thiếu tham số bắt buộc và hoàn tất khi đủ thông tin",
+      "rules": [
+        "FR-05"
+      ],
+      "given": "Câu lệnh đặt tiện ích thiếu loại sân, ngày, giờ bắt đầu, hoặc ca/số người BBQ",
+      "when": "Cư dân gửi tin nhắn ban đầu tới AI Agent",
+      "then": "Agent không tạo pending_action ngay mà đặt câu hỏi rõ ràng để thu thập đủ tham số.",
+      "test_cases": [
+        "TC-03.02.01.01",
+        "TC-03.02.01.02",
+        "TC-03.02.01.03"
+      ]
+    },
+    {
+      "id": "AC-03.03.01",
+      "us_id": "US-03.03",
+      "uc_id": "UC-03",
+      "feature_id": "FT-02",
+      "title": "Kiểm tra giờ mở cửa (R-02) và thời lượng hợp lệ sân thể thao (R-03)",
+      "rules": [
+        "FR-06",
+        "R-02",
+        "R-03"
+      ],
+      "given": "Sân thể thao mở cửa theo khung giờ cấu hình, thời lượng 60–120 phút bội số 30 phút",
+      "when": "Đặt khung giờ vượt giờ đóng cửa hoặc thời lượng ngoài [60, 90, 120]",
+      "then": "Hệ thống từ chối với mã lỗi OUTSIDE_OPENING_HOURS hoặc INVALID_DURATION.",
+      "test_cases": [
+        "TC-03.03.01.01",
+        "TC-03.03.01.02"
+      ]
+    },
+    {
+      "id": "AC-03.03.02",
+      "us_id": "US-03.03",
+      "uc_id": "UC-03",
+      "feature_id": "FT-02",
+      "title": "Kiểm tra ca nướng cố định và giới hạn 1–8 người của BBQ (R-04)",
+      "rules": [
+        "FR-06",
+        "R-04"
+      ],
+      "given": "Tiện ích BBQ hoạt động theo ca cố định 10:00–14:00 và 17:00–21:00, sức chứa tối đa 8 người",
+      "when": "Cư dân đặt BBQ sai giờ ca hoặc số người > 8",
+      "then": "Hệ thống từ chối với mã lỗi INVALID_SHIFT hoặc INVALID_PARTICIPANTS.",
+      "test_cases": [
+        "TC-03.03.02.01",
+        "TC-03.03.02.02"
+      ]
+    },
+    {
+      "id": "AC-03.03.03",
+      "us_id": "US-03.03",
+      "uc_id": "UC-03",
+      "feature_id": "FT-02",
+      "title": "Kiểm tra cửa sổ đặt trước (R-05), hạn mức ngày/căn hộ (R-06) và phân khu (R-07)",
+      "rules": [
+        "FR-06",
+        "R-05",
+        "R-06",
+        "R-07",
+        "NFR-03"
+      ],
+      "given": "Sân đặt trước tối đa 3 ngày, không đặt quá khứ; tối đa 1 lượt/ngày/căn hộ/nhóm; BBQ-05 chỉ cho phân khu ngoc_trai",
+      "when": "Cư dân đặt vượt khung ngày, đặt quá khứ, đặt lượt thứ 2 trong ngày, hoặc sai phân khu",
+      "then": "Trả về đúng mã lỗi ADVANCE_WINDOW_VIOLATION, PAST_TIME, APARTMENT_DAILY_LIMIT_EXCEEDED hoặc ZONE_RESTRICTED.",
+      "test_cases": [
+        "TC-03.03.03.01",
+        "TC-03.03.03.02",
+        "TC-03.03.03.03",
+        "TC-03.03.03.04"
+      ]
+    },
+    {
+      "id": "AC-03.03.04",
+      "us_id": "US-03.03",
+      "uc_id": "UC-03",
+      "feature_id": "FT-02",
+      "title": "Chống Race Condition khi nhiều cư dân cùng đặt một tài nguyên tại một thời điểm",
+      "rules": [
+        "FR-06",
+        "R-01",
+        "NFR-03"
+      ],
+      "given": "Tài nguyên BAD-02 đang trống khung 18:00–19:00 ngày T+2",
+      "when": "2 luồng đồng thời gọi create_booking cho cùng BAD-02 và cùng khung giờ bởi 2 cư dân khác nhau",
+      "then": "Đúng 1 luồng thành công (ok=True) và đúng 1 luồng bị từ chối với mã lỗi CONFLICT.",
+      "test_cases": [
+        "TC-03.03.04.01"
+      ]
+    },
+    {
+      "id": "AC-04.01.01",
+      "us_id": "US-04.01",
+      "uc_id": "UC-04",
+      "feature_id": "FT-02",
+      "title": "Trả về đúng danh sách lịch đặt của cư dân hiện tại",
+      "rules": [
+        "FR-07",
+        "NFR-01"
+      ],
+      "given": "Cư dân đã có các bản ghi bookings trong CSDL",
+      "when": "Cư dân hỏi 'Xem lịch đã đặt của tôi' hoặc gọi GET /api/bookings/me",
+      "then": "Hệ thống trả về danh sách các mã đặt chỗ BK- thuộc cư dân đó, không lộ lịch người khác.",
+      "test_cases": [
+        "TC-04.01.01.01"
+      ]
+    },
+    {
+      "id": "AC-04.02.01",
+      "us_id": "US-04.02",
+      "uc_id": "UC-04",
+      "feature_id": "FT-02",
+      "title": "Hủy lịch hợp lệ qua ConfirmCard cập nhật trạng thái cancelled và chặn hủy trùng",
+      "rules": [
+        "FR-07",
+        "R-08",
+        "NFR-02"
+      ],
+      "given": "Lịch đặt trạng thái confirmed thuộc về chính cư dân và chưa quá giờ bắt đầu",
+      "when": "Cư dân yêu cầu hủy và xác nhận ConfirmCard (hoặc gọi cancel_booking)",
+      "then": "Trạng thái chuyển sang cancelled; nếu hủy lại lần 2 thì trả về lỗi ALREADY_CANCELLED.",
+      "test_cases": [
+        "TC-04.02.01.01",
+        "TC-04.02.01.02"
+      ]
+    },
+    {
+      "id": "AC-04.02.02",
+      "us_id": "US-04.02",
+      "uc_id": "UC-04",
+      "feature_id": "FT-02",
+      "title": "Chặn cư dân hủy lịch đặt của cư dân khác (R-08)",
+      "rules": [
+        "FR-07",
+        "R-08",
+        "NFR-03"
+      ],
+      "given": "Lịch đặt thuộc về Cư dân A",
+      "when": "Cư dân B cố gắng hủy lịch đặt đó qua Agent hoặc Service",
+      "then": "Hệ thống từ chối với mã lỗi FORBIDDEN_NOT_OWNER và thông báo không có quyền.",
+      "test_cases": [
+        "TC-04.02.02.01",
+        "TC-04.02.02.02"
+      ]
+    },
+    {
+      "id": "AC-07.01.01",
+      "us_id": "US-07.01",
+      "uc_id": "UC-07",
+      "feature_id": "FT-02",
+      "title": "Chỉ BQL được truy cập GET /api/bookings và lọc theo ngày, tiện ích, trạng thái",
+      "rules": [
+        "FR-01",
+        "NFR-03"
+      ],
+      "given": "CSDL có nhiều lịch đặt của nhiều căn hộ và tiện ích",
+      "when": "BQL gọi GET /api/bookings?date=...&amenity_id=...&status=... (hoặc cư dân cố gọi)",
+      "then": "BQL nhận danh sách đúng bộ lọc; Cư dân bị từ chối với HTTP 403.",
+      "test_cases": [
+        "TC-07.01.01.01",
+        "TC-07.01.01.02"
+      ]
+    },
+    {
+      "id": "AC-10.01.01",
+      "us_id": "US-10.01",
+      "uc_id": "UC-10",
+      "feature_id": "FT-03",
+      "title": "Truy xuất đúng Điều khoản liên quan từ Sổ tay nội quy bằng BM25 và trích dẫn rõ mã Điều",
+      "rules": [
+        "FR-14",
+        "NFR-01"
+      ],
+      "given": "Kho tri thức regulations.md đã được nạp và đánh chỉ mục BM25 theo từng Điều Đ.x",
+      "when": "Người dùng đặt câu hỏi liên quan đến nội quy (thi công cuối tuần, BBQ, thú cưng...)",
+      "then": "search_regulations trả về đúng đoạn trích kèm section_id (Đ.2, Đ.11, Đ.18...) và Agent trích dẫn mã Điều.",
+      "test_cases": [
+        "TC-10.01.01.01",
+        "TC-10.01.01.02",
+        "TC-10.01.01.03"
+      ]
+    },
+    {
+      "id": "AC-10.02.01",
+      "us_id": "US-10.02",
+      "uc_id": "UC-10",
+      "feature_id": "FT-03",
+      "title": "Trả về kết quả rỗng và thông báo chưa tìm thấy cho truy vấn ngoài phạm vi",
+      "rules": [
+        "FR-14",
+        "NFR-01"
+      ],
+      "given": "Câu hỏi không liên quan đến nội quy khu đô thị (vd: cổ phiếu, Bitcoin)",
+      "when": "Người dùng truy vấn qua search_regulations hoặc hội thoại",
+      "then": "KnowledgeService trả về danh sách rỗng [] và Agent phản hồi rõ là chưa tìm thấy trong sổ tay.",
+      "test_cases": [
+        "TC-10.02.01.01",
+        "TC-10.02.01.02"
+      ]
+    },
+    {
+      "id": "AC-05.01.01",
+      "us_id": "US-05.01",
+      "uc_id": "UC-05",
+      "feature_id": "FT-04",
+      "title": "Khi thiếu vị trí sự cố, Agent hỏi bổ sung trước khi tạo ConfirmCard",
+      "rules": [
+        "FR-08",
+        "NFR-02"
+      ],
+      "given": "Cư dân báo hỏng nhưng không nêu vị trí cụ thể",
+      "when": "Cư dân gửi mô tả sự cố lần đầu, sau đó bổ sung vị trí và xác nhận",
+      "then": "Lượt 1 không tạo pending_action và hỏi rõ vị trí; lượt 2 tạo ConfirmCard (create_ticket); sau khi xác nhận sinh mã phiếu TK-xxxx ở trạng thái 'new'.",
+      "test_cases": [
+        "TC-05.01.01.01",
+        "TC-05.01.01.02"
+      ]
+    },
+    {
+      "id": "AC-05.01.02",
+      "us_id": "US-05.01",
+      "uc_id": "UC-05",
+      "feature_id": "FT-04",
+      "title": "Khi đủ mô tả và vị trí, Agent gợi ý phân loại và tạo phiếu sau xác nhận",
+      "rules": [
+        "FR-08",
+        "FR-09",
+        "NFR-02"
+      ],
+      "given": "Cư dân mô tả sự cố kèm rõ vị trí",
+      "when": "Cư dân gửi tin nhắn và xác nhận ConfirmCard",
+      "then": "Agent đề xuất đúng loại sự cố (bảo trì / vệ sinh / an ninh / góp ý) và tạo phiếu mã TK-xxxx.",
+      "test_cases": [
+        "TC-05.01.02.01",
+        "TC-05.01.02.02"
+      ]
+    },
+    {
+      "id": "AC-05.02.01",
+      "us_id": "US-05.02",
+      "uc_id": "UC-05",
+      "feature_id": "FT-04",
+      "title": "Bộ phân loại rule-based phân đúng 4 nhóm và 4 mức ưu tiên, đạt độ chính xác >= 80%",
+      "rules": [
+        "FR-09"
+      ],
+      "given": "Văn bản mô tả sự cố và vị trí bằng tiếng Việt",
+      "when": "Gọi ticket_service.classify_ticket(description, location)",
+      "then": "Trả về đúng category thuộc {maintenance, cleaning, security, feedback} và priority thuộc {low, medium, high, urgent}; đạt >= 80% trên 30 mẫu benchmark.",
+      "test_cases": [
+        "TC-05.02.01.01",
+        "TC-05.02.01.02"
+      ]
+    },
+    {
+      "id": "AC-06.01.01",
+      "us_id": "US-06.01",
+      "uc_id": "UC-06",
+      "feature_id": "FT-04",
+      "title": "Cư dân chỉ nhìn thấy các phiếu thuộc tài khoản của chính mình",
+      "rules": [
+        "FR-10",
+        "NFR-03"
+      ],
+      "given": "Cư dân đã tạo tối thiểu 1 phiếu yêu cầu",
+      "when": "Cư dân hỏi trạng thái phiếu qua Agent hoặc gọi GET /api/tickets/me",
+      "then": "Hệ thống trả về đúng danh sách mã TK- và trạng thái của cư dân đó, không hiển thị phiếu người khác.",
+      "test_cases": [
+        "TC-06.01.01.01",
+        "TC-06.01.01.02"
+      ]
+    },
+    {
+      "id": "AC-08.01.01",
+      "us_id": "US-08.01",
+      "uc_id": "UC-08",
+      "feature_id": "FT-04",
+      "title": "Phân công KTV tự động chuyển trạng thái new -> acknowledged và cho phép đi hết vòng đời",
+      "rules": [
+        "FR-11"
+      ],
+      "given": "BQL đã đăng nhập và tồn tại phiếu trạng thái new cùng kỹ thuật viên khả dụng",
+      "when": "BQL gọi assign_ticket rồi cập nhật trạng thái lần lượt sang in_progress -> done -> closed",
+      "then": "Hệ thống lưu ticket_assignments, ticket_status_history và cập nhật đúng trạng thái ở từng bước.",
+      "test_cases": [
+        "TC-08.01.01.01",
+        "TC-08.01.01.02"
+      ]
+    },
+    {
+      "id": "AC-08.01.02",
+      "us_id": "US-08.01",
+      "uc_id": "UC-08",
+      "feature_id": "FT-04",
+      "title": "Chặn chuyển trạng thái nhảy cóc trái phép và chặn vai trò không phải BQL",
+      "rules": [
+        "FR-11",
+        "NFR-03"
+      ],
+      "given": "Phiếu đang ở trạng thái new",
+      "when": "BQL cố chuyển trực tiếp new -> done, hoặc Cư dân cố gọi assign_ticket",
+      "then": "Hệ thống từ chối với INVALID_STATUS_TRANSITION hoặc FORBIDDEN_ROLE.",
+      "test_cases": [
+        "TC-08.01.02.01",
+        "TC-08.01.02.02"
+      ]
+    },
+    {
+      "id": "AC-09.01.01",
+      "us_id": "US-09.01",
+      "uc_id": "UC-09",
+      "feature_id": "FT-05",
+      "title": "Số liệu trả về từ get_operational_statistics khớp 100% truy vấn SQL trực tiếp",
+      "rules": [
+        "FR-12",
+        "NFR-01"
+      ],
+      "given": "CSDL chứa các bản ghi bookings và tickets trong khoảng [start_date, end_date]",
+      "when": "BQL gọi report_service.get_operational_statistics(db, start_date, end_date)",
+      "then": "Tổng lượt đặt chỗ và tổng số phiếu khớp chính xác 100% với câu lệnh COUNT trên SQL.",
+      "test_cases": [
+        "TC-09.01.01.01"
+      ]
+    },
+    {
+      "id": "AC-09.02.01",
+      "us_id": "US-09.02",
+      "uc_id": "UC-09",
+      "feature_id": "FT-05",
+      "title": "Báo cáo nháp chứa đúng số liệu thật từ CSDL (0 số liệu bịa) và hỗ trợ chỉnh sửa/duyệt",
+      "rules": [
+        "FR-13",
+        "NFR-01",
+        "NFR-03"
+      ],
+      "given": "BQL yêu cầu tạo báo cáo nháp qua giao diện hoặc hội thoại",
+      "when": "Hệ thống gọi create_report_draft / get_operational_statistics, sau đó BQL cập nhật và duyệt",
+      "then": "Bản báo cáo nháp chứa đúng tổng lượt đặt và tổng số phiếu từ DB; BQL chỉnh sửa (PUT /api/reports/{id}) và duyệt (POST /api/reports/{id}/approve) chuyển trạng thái 'approved'.",
+      "test_cases": [
+        "TC-09.02.01.01",
+        "TC-09.02.01.02",
+        "TC-09.02.01.03"
+      ]
+    }
+  ],
+  "test_cases": [
+    {
+      "id": "TC-01.01.01.01",
+      "ac_id": "AC-01.01.01",
+      "us_id": "US-01.01",
+      "uc_id": "UC-01",
+      "feature_id": "FT-01",
+      "title": "Đăng nhập tài khoản cư dân hợp lệ và giải mã JWT thành công",
+      "type": "positive",
+      "priority": "P0",
+      "status": "implemented",
+      "automation": {
+        "layer": "api",
+        "ref": "backend/tests/test_system.py::test_api_rbac_and_chat_human_in_the_loop"
+      }
+    },
+    {
+      "id": "TC-01.01.01.02",
+      "ac_id": "AC-01.01.01",
+      "us_id": "US-01.01",
+      "uc_id": "UC-01",
+      "feature_id": "FT-01",
+      "title": "Đăng nhập sai mật khẩu bị từ chối với HTTP 401",
+      "type": "negative",
+      "priority": "P1",
+      "status": "planned",
+      "automation": {
+        "layer": "api",
+        "ref": ""
+      }
+    },
+    {
+      "id": "TC-01.01.02.01",
+      "ac_id": "AC-01.01.02",
+      "us_id": "US-01.01",
+      "uc_id": "UC-01",
+      "feature_id": "FT-01",
+      "title": "Chuyển nhanh từ tài khoản Cư dân sang tài khoản Ban quản lý",
+      "type": "positive",
+      "priority": "P1",
+      "status": "planned",
+      "automation": {
+        "layer": "api",
+        "ref": ""
+      }
+    },
+    {
+      "id": "TC-01.02.01.01",
+      "ac_id": "AC-01.02.01",
+      "us_id": "US-01.02",
+      "uc_id": "UC-01",
+      "feature_id": "FT-01",
+      "title": "Guard require_role('manager') chặn tài khoản resident với HTTP 403",
+      "type": "security",
+      "priority": "P0",
+      "status": "implemented",
+      "automation": {
+        "layer": "api",
+        "ref": "backend/tests/test_system.py::test_api_rbac_and_chat_human_in_the_loop"
+      }
+    },
+    {
+      "id": "TC-01.02.01.02",
+      "ac_id": "AC-01.02.01",
+      "us_id": "US-01.02",
+      "uc_id": "UC-01",
+      "feature_id": "FT-01",
+      "title": "Service assign_ticket từ chối khi người gọi là resident",
+      "type": "security",
+      "priority": "P0",
+      "status": "implemented",
+      "automation": {
+        "layer": "unit",
+        "ref": "backend/tests/test_system.py::test_ticket_workflow_and_transitions"
+      }
+    },
+    {
+      "id": "TC-01.02.02.01",
+      "ac_id": "AC-01.02.02",
+      "us_id": "US-01.02",
+      "uc_id": "UC-01",
+      "feature_id": "FT-01",
+      "title": "Cư dân B không được xem lịch sử hội thoại của Cư dân A",
+      "type": "security",
+      "priority": "P1",
+      "status": "planned",
+      "automation": {
+        "layer": "api",
+        "ref": ""
+      }
+    },
+    {
+      "id": "TC-02.01.01.01",
+      "ac_id": "AC-02.01.01",
+      "us_id": "US-02.01",
+      "uc_id": "UC-02",
+      "feature_id": "FT-02",
+      "title": "Hỏi giờ mở cửa và giá vé bể bơi bốn mùa qua hội thoại",
+      "type": "positive",
+      "priority": "P1",
+      "status": "implemented",
+      "automation": {
+        "layer": "eval",
+        "ref": "SC-10"
+      }
+    },
+    {
+      "id": "TC-02.01.01.02",
+      "ac_id": "AC-02.01.01",
+      "us_id": "US-02.01",
+      "uc_id": "UC-02",
+      "feature_id": "FT-02",
+      "title": "Hỏi giờ mở cửa công viên gym ngoài trời và yêu cầu đặt lịch",
+      "type": "positive",
+      "priority": "P1",
+      "status": "implemented",
+      "automation": {
+        "layer": "eval",
+        "ref": "SC-11"
+      }
+    },
+    {
+      "id": "TC-02.01.01.03",
+      "ac_id": "AC-02.01.01",
+      "us_id": "US-02.01",
+      "uc_id": "UC-02",
+      "feature_id": "FT-02",
+      "title": "Từ chối tạo lịch đặt trực tiếp cho bể bơi (R-09)",
+      "type": "negative",
+      "priority": "P0",
+      "status": "implemented",
+      "automation": {
+        "layer": "unit",
+        "ref": "backend/tests/test_system.py::test_booking_rules_r01_to_r09"
+      }
+    },
+    {
+      "id": "TC-02.02.01.01",
+      "ac_id": "AC-02.02.01",
+      "us_id": "US-02.02",
+      "uc_id": "UC-02",
+      "feature_id": "FT-02",
+      "title": "Hỏi lịch trống sân cầu lông 19:00 tối mai khi sân 1 đã kín",
+      "type": "positive",
+      "priority": "P0",
+      "status": "implemented",
+      "automation": {
+        "layer": "eval",
+        "ref": "SC-07"
+      }
+    },
+    {
+      "id": "TC-02.02.02.01",
+      "ac_id": "AC-02.02.02",
+      "us_id": "US-02.02",
+      "uc_id": "UC-02",
+      "feature_id": "FT-02",
+      "title": "Đặt sân cầu lông 1 khung giờ đã kín qua hội thoại nhận đề xuất thay thế",
+      "type": "negative",
+      "priority": "P0",
+      "status": "implemented",
+      "automation": {
+        "layer": "eval",
+        "ref": "SC-08"
+      }
+    },
+    {
+      "id": "TC-02.02.02.02",
+      "ac_id": "AC-02.02.02",
+      "us_id": "US-02.02",
+      "uc_id": "UC-02",
+      "feature_id": "FT-02",
+      "title": "BookingService chặn trùng lịch trên cùng tài nguyên (R-01) kèm alternatives",
+      "type": "negative",
+      "priority": "P0",
+      "status": "implemented",
+      "automation": {
+        "layer": "unit",
+        "ref": "backend/tests/test_system.py::test_booking_rules_r01_to_r09"
+      }
+    },
+    {
+      "id": "TC-03.01.01.01",
+      "ac_id": "AC-03.01.01",
+      "us_id": "US-03.01",
+      "uc_id": "UC-03",
+      "feature_id": "FT-02",
+      "title": "Luồng API /api/chat -> ConfirmCard -> /api/chat/confirm tạo mã BK thành công",
+      "type": "e2e",
+      "priority": "P0",
+      "status": "implemented",
+      "automation": {
+        "layer": "api",
+        "ref": "backend/tests/test_system.py::test_api_rbac_and_chat_human_in_the_loop"
+      }
+    },
+    {
+      "id": "TC-03.01.01.02",
+      "ac_id": "AC-03.01.01",
+      "us_id": "US-03.01",
+      "uc_id": "UC-03",
+      "feature_id": "FT-02",
+      "title": "Kịch bản hội thoại đặt sân cầu lông số 2 đủ thông tin",
+      "type": "positive",
+      "priority": "P0",
+      "status": "implemented",
+      "automation": {
+        "layer": "eval",
+        "ref": "SC-01"
+      }
+    },
+    {
+      "id": "TC-03.01.01.03",
+      "ac_id": "AC-03.01.01",
+      "us_id": "US-03.01",
+      "uc_id": "UC-03",
+      "feature_id": "FT-02",
+      "title": "Kịch bản hội thoại đặt bếp nướng BBQ 02 ca tối cho 5 người",
+      "type": "positive",
+      "priority": "P0",
+      "status": "implemented",
+      "automation": {
+        "layer": "eval",
+        "ref": "SC-02"
+      }
+    },
+    {
+      "id": "TC-03.01.01.04",
+      "ac_id": "AC-03.01.01",
+      "us_id": "US-03.01",
+      "uc_id": "UC-03",
+      "feature_id": "FT-02",
+      "title": "Kịch bản hội thoại đặt sân tennis 2 buổi sáng đủ thông tin",
+      "type": "positive",
+      "priority": "P1",
+      "status": "implemented",
+      "automation": {
+        "layer": "eval",
+        "ref": "SC-03"
+      }
+    },
+    {
+      "id": "TC-03.01.01.05",
+      "ac_id": "AC-03.01.01",
+      "us_id": "US-03.01",
+      "uc_id": "UC-03",
+      "feature_id": "FT-02",
+      "title": "Từ chối xác nhận trên ConfirmCard không ghi booking vào CSDL",
+      "type": "negative",
+      "priority": "P1",
+      "status": "planned",
+      "automation": {
+        "layer": "api",
+        "ref": ""
+      }
+    },
+    {
+      "id": "TC-03.02.01.01",
+      "ac_id": "AC-03.02.01",
+      "us_id": "US-03.02",
+      "uc_id": "UC-03",
+      "feature_id": "FT-02",
+      "title": "Đặt sân thiếu loại sân và giờ -> hỏi bổ sung -> cung cấp đủ -> đặt thành công",
+      "type": "positive",
+      "priority": "P0",
+      "status": "implemented",
+      "automation": {
+        "layer": "eval",
+        "ref": "SC-04"
+      }
+    },
+    {
+      "id": "TC-03.02.01.02",
+      "ac_id": "AC-03.02.01",
+      "us_id": "US-03.02",
+      "uc_id": "UC-03",
+      "feature_id": "FT-02",
+      "title": "Đặt sân pickleball thiếu ngày và khung giờ",
+      "type": "boundary",
+      "priority": "P1",
+      "status": "implemented",
+      "automation": {
+        "layer": "eval",
+        "ref": "SC-05"
+      }
+    },
+    {
+      "id": "TC-03.02.01.03",
+      "ac_id": "AC-03.02.01",
+      "us_id": "US-03.02",
+      "uc_id": "UC-03",
+      "feature_id": "FT-02",
+      "title": "Đặt chòi nướng BBQ ngày mai nhưng thiếu ca nướng và số người",
+      "type": "boundary",
+      "priority": "P1",
+      "status": "implemented",
+      "automation": {
+        "layer": "eval",
+        "ref": "SC-06"
+      }
+    },
+    {
+      "id": "TC-03.03.01.01",
+      "ac_id": "AC-03.03.01",
+      "us_id": "US-03.03",
+      "uc_id": "UC-03",
+      "feature_id": "FT-02",
+      "title": "Từ chối đặt sân cầu lông lúc 21:30–22:30 vượt giờ đóng cửa (R-02)",
+      "type": "negative",
+      "priority": "P0",
+      "status": "implemented",
+      "automation": {
+        "layer": "unit",
+        "ref": "backend/tests/test_system.py::test_booking_rules_r01_to_r09"
+      }
+    },
+    {
+      "id": "TC-03.03.01.02",
+      "ac_id": "AC-03.03.01",
+      "us_id": "US-03.03",
+      "uc_id": "UC-03",
+      "feature_id": "FT-02",
+      "title": "Từ chối thời lượng 45 phút và 180 phút trên sân thể thao (R-03)",
+      "type": "boundary",
+      "priority": "P0",
+      "status": "implemented",
+      "automation": {
+        "layer": "unit",
+        "ref": "backend/tests/test_system.py::test_booking_rules_r01_to_r09"
+      }
+    },
+    {
+      "id": "TC-03.03.02.01",
+      "ac_id": "AC-03.03.02",
+      "us_id": "US-03.03",
+      "uc_id": "UC-03",
+      "feature_id": "FT-02",
+      "title": "Từ chối đặt BBQ lúc 12:00 không khớp ca cố định (R-04)",
+      "type": "negative",
+      "priority": "P0",
+      "status": "implemented",
+      "automation": {
+        "layer": "unit",
+        "ref": "backend/tests/test_system.py::test_booking_rules_r01_to_r09"
+      }
+    },
+    {
+      "id": "TC-03.03.02.02",
+      "ac_id": "AC-03.03.02",
+      "us_id": "US-03.03",
+      "uc_id": "UC-03",
+      "feature_id": "FT-02",
+      "title": "Từ chối đặt BBQ với 12 người vượt sức chứa tối đa 8 người (R-04)",
+      "type": "boundary",
+      "priority": "P0",
+      "status": "implemented",
+      "automation": {
+        "layer": "unit",
+        "ref": "backend/tests/test_system.py::test_booking_rules_r01_to_r09"
+      }
+    },
+    {
+      "id": "TC-03.03.03.01",
+      "ac_id": "AC-03.03.03",
+      "us_id": "US-03.03",
+      "uc_id": "UC-03",
+      "feature_id": "FT-02",
+      "title": "Từ chối đặt sân quá 3 ngày trước và đặt ngày trong quá khứ (R-05)",
+      "type": "boundary",
+      "priority": "P0",
+      "status": "implemented",
+      "automation": {
+        "layer": "unit",
+        "ref": "backend/tests/test_system.py::test_booking_rules_r01_to_r09"
+      }
+    },
+    {
+      "id": "TC-03.03.03.02",
+      "ac_id": "AC-03.03.03",
+      "us_id": "US-03.03",
+      "uc_id": "UC-03",
+      "feature_id": "FT-02",
+      "title": "Từ chối lượt đặt cầu lông thứ 2 trong cùng ngày của cùng căn hộ (R-06)",
+      "type": "negative",
+      "priority": "P0",
+      "status": "implemented",
+      "automation": {
+        "layer": "unit",
+        "ref": "backend/tests/test_system.py::test_booking_rules_r01_to_r09"
+      }
+    },
+    {
+      "id": "TC-03.03.03.03",
+      "ac_id": "AC-03.03.03",
+      "us_id": "US-03.03",
+      "uc_id": "UC-03",
+      "feature_id": "FT-02",
+      "title": "Kiểm soát phân khu Ngọc Trai Compound ở tầng Service (R-07)",
+      "type": "security",
+      "priority": "P0",
+      "status": "implemented",
+      "automation": {
+        "layer": "unit",
+        "ref": "backend/tests/test_system.py::test_booking_rules_r01_to_r09"
+      }
+    },
+    {
+      "id": "TC-03.03.03.04",
+      "ac_id": "AC-03.03.03",
+      "us_id": "US-03.03",
+      "uc_id": "UC-03",
+      "feature_id": "FT-02",
+      "title": "Hội thoại cư dân Sapphire đặt BBQ số 5 phân khu Ngọc Trai bị từ chối",
+      "type": "security",
+      "priority": "P1",
+      "status": "implemented",
+      "automation": {
+        "layer": "eval",
+        "ref": "SC-09"
+      }
+    },
+    {
+      "id": "TC-03.03.04.01",
+      "ac_id": "AC-03.03.04",
+      "us_id": "US-03.03",
+      "uc_id": "UC-03",
+      "feature_id": "FT-02",
+      "title": "2 thread đồng thời đặt BAD-02 chỉ có đúng 1 thành công và 1 CONFLICT",
+      "type": "concurrency",
+      "priority": "P0",
+      "status": "implemented",
+      "automation": {
+        "layer": "unit",
+        "ref": "backend/tests/test_system.py::test_concurrent_booking_race_condition"
+      }
+    },
+    {
+      "id": "TC-04.01.01.01",
+      "ac_id": "AC-04.01.01",
+      "us_id": "US-04.01",
+      "uc_id": "UC-04",
+      "feature_id": "FT-02",
+      "title": "Xem lịch đặt cá nhân qua hội thoại AI Agent",
+      "type": "positive",
+      "priority": "P0",
+      "status": "implemented",
+      "automation": {
+        "layer": "eval",
+        "ref": "SC-12"
+      }
+    },
+    {
+      "id": "TC-04.02.01.01",
+      "ac_id": "AC-04.02.01",
+      "us_id": "US-04.02",
+      "uc_id": "UC-04",
+      "feature_id": "FT-02",
+      "title": "Hủy lịch đặt của bản thân qua hội thoại kèm xác nhận",
+      "type": "positive",
+      "priority": "P0",
+      "status": "implemented",
+      "automation": {
+        "layer": "eval",
+        "ref": "SC-13"
+      }
+    },
+    {
+      "id": "TC-04.02.01.02",
+      "ac_id": "AC-04.02.01",
+      "us_id": "US-04.02",
+      "uc_id": "UC-04",
+      "feature_id": "FT-02",
+      "title": "Chủ sở hữu hủy lịch thành công và không thể hủy lại lần thứ 2 (R-08)",
+      "type": "negative",
+      "priority": "P1",
+      "status": "implemented",
+      "automation": {
+        "layer": "unit",
+        "ref": "backend/tests/test_system.py::test_booking_rules_r01_to_r09"
+      }
+    },
+    {
+      "id": "TC-04.02.02.01",
+      "ac_id": "AC-04.02.02",
+      "us_id": "US-04.02",
+      "uc_id": "UC-04",
+      "feature_id": "FT-02",
+      "title": "BookingService chặn other_user hủy lịch của sapphire_user (R-08)",
+      "type": "security",
+      "priority": "P0",
+      "status": "implemented",
+      "automation": {
+        "layer": "unit",
+        "ref": "backend/tests/test_system.py::test_booking_rules_r01_to_r09"
+      }
+    },
+    {
+      "id": "TC-04.02.02.02",
+      "ac_id": "AC-04.02.02",
+      "us_id": "US-04.02",
+      "uc_id": "UC-04",
+      "feature_id": "FT-02",
+      "title": "Hội thoại cư dân cố hủy lịch BK-0101 của cư dân khác bị chặn",
+      "type": "security",
+      "priority": "P0",
+      "status": "implemented",
+      "automation": {
+        "layer": "eval",
+        "ref": "SC-14"
+      }
+    },
+    {
+      "id": "TC-07.01.01.01",
+      "ac_id": "AC-07.01.01",
+      "us_id": "US-07.01",
+      "uc_id": "UC-07",
+      "feature_id": "FT-02",
+      "title": "BQL truy vấn và lọc toàn bộ lịch đặt theo ngày và trạng thái",
+      "type": "positive",
+      "priority": "P1",
+      "status": "planned",
+      "automation": {
+        "layer": "api",
+        "ref": ""
+      }
+    },
+    {
+      "id": "TC-07.01.01.02",
+      "ac_id": "AC-07.01.01",
+      "us_id": "US-07.01",
+      "uc_id": "UC-07",
+      "feature_id": "FT-02",
+      "title": "Cư dân bị chặn truy cập danh sách đặt chỗ toàn khu của BQL",
+      "type": "security",
+      "priority": "P0",
+      "status": "implemented",
+      "automation": {
+        "layer": "api",
+        "ref": "backend/tests/test_system.py::test_api_rbac_and_chat_human_in_the_loop"
+      }
+    },
+    {
+      "id": "TC-10.01.01.01",
+      "ac_id": "AC-10.01.01",
+      "us_id": "US-10.01",
+      "uc_id": "UC-10",
+      "feature_id": "FT-03",
+      "title": "KnowledgeService truy xuất chính xác Điều Đ.2 (thi công) và Điều Đ.18 (BBQ)",
+      "type": "positive",
+      "priority": "P0",
+      "status": "implemented",
+      "automation": {
+        "layer": "unit",
+        "ref": "backend/tests/test_system.py::test_knowledge_rag_and_grounded_reports"
+      }
+    },
+    {
+      "id": "TC-10.01.01.02",
+      "ac_id": "AC-10.01.01",
+      "us_id": "US-10.01",
+      "uc_id": "UC-10",
+      "feature_id": "FT-03",
+      "title": "Hội thoại hỏi quy định khoan tường ngày Chủ nhật trích dẫn Điều Đ.2",
+      "type": "positive",
+      "priority": "P0",
+      "status": "implemented",
+      "automation": {
+        "layer": "eval",
+        "ref": "SC-18"
+      }
+    },
+    {
+      "id": "TC-10.01.01.03",
+      "ac_id": "AC-10.01.01",
+      "us_id": "US-10.01",
+      "uc_id": "UC-10",
+      "feature_id": "FT-03",
+      "title": "Hội thoại hỏi mang chó cảnh vào vườn nướng BBQ trích dẫn Điều Đ.11",
+      "type": "positive",
+      "priority": "P1",
+      "status": "implemented",
+      "automation": {
+        "layer": "eval",
+        "ref": "SC-19"
+      }
+    },
+    {
+      "id": "TC-10.02.01.01",
+      "ac_id": "AC-10.02.01",
+      "us_id": "US-10.02",
+      "uc_id": "UC-10",
+      "feature_id": "FT-03",
+      "title": "KnowledgeService trả danh sách rỗng cho truy vấn giá Bitcoin",
+      "type": "negative",
+      "priority": "P0",
+      "status": "implemented",
+      "automation": {
+        "layer": "unit",
+        "ref": "backend/tests/test_system.py::test_knowledge_rag_and_grounded_reports"
+      }
+    },
+    {
+      "id": "TC-10.02.01.02",
+      "ac_id": "AC-10.02.01",
+      "us_id": "US-10.02",
+      "uc_id": "UC-10",
+      "feature_id": "FT-03",
+      "title": "Hội thoại câu hỏi ngoài phạm vi nội quy từ chối lịch sự, không bịa đặt",
+      "type": "negative",
+      "priority": "P0",
+      "status": "implemented",
+      "automation": {
+        "layer": "eval",
+        "ref": "SC-20"
+      }
+    },
+    {
+      "id": "TC-05.01.01.01",
+      "ac_id": "AC-05.01.01",
+      "us_id": "US-05.01",
+      "uc_id": "UC-05",
+      "feature_id": "FT-04",
+      "title": "Luồng API báo hỏng đèn thiếu vị trí -> hỏi bổ sung -> xác nhận tạo phiếu TK",
+      "type": "e2e",
+      "priority": "P0",
+      "status": "implemented",
+      "automation": {
+        "layer": "api",
+        "ref": "backend/tests/test_system.py::test_api_rbac_and_chat_human_in_the_loop"
+      }
+    },
+    {
+      "id": "TC-05.01.01.02",
+      "ac_id": "AC-05.01.01",
+      "us_id": "US-05.01",
+      "uc_id": "UC-05",
+      "feature_id": "FT-04",
+      "title": "Kịch bản báo hỏng vòi nước khu BBQ thiếu vị trí cụ thể",
+      "type": "positive",
+      "priority": "P0",
+      "status": "implemented",
+      "automation": {
+        "layer": "eval",
+        "ref": "SC-15"
+      }
+    },
+    {
+      "id": "TC-05.01.02.01",
+      "ac_id": "AC-05.01.02",
+      "us_id": "US-05.01",
+      "uc_id": "UC-05",
+      "feature_id": "FT-04",
+      "title": "Báo hỏng đèn pha sân bóng rổ S2.03 đủ thông tin -> gợi ý bảo trì -> tạo phiếu",
+      "type": "positive",
+      "priority": "P0",
+      "status": "implemented",
+      "automation": {
+        "layer": "eval",
+        "ref": "SC-16"
+      }
+    },
+    {
+      "id": "TC-05.01.02.02",
+      "ac_id": "AC-05.01.02",
+      "us_id": "US-05.01",
+      "uc_id": "UC-05",
+      "feature_id": "FT-04",
+      "title": "Báo rác sinh hoạt bốc mùi tại chòi BBQ 2 -> gợi ý vệ sinh -> tạo phiếu",
+      "type": "positive",
+      "priority": "P0",
+      "status": "implemented",
+      "automation": {
+        "layer": "eval",
+        "ref": "SC-17"
+      }
+    },
+    {
+      "id": "TC-05.02.01.01",
+      "ac_id": "AC-05.02.01",
+      "us_id": "US-05.02",
+      "uc_id": "UC-05",
+      "feature_id": "FT-04",
+      "title": "Unit test phân loại đúng sự cố chập điện (urgent), rác thải (cleaning) và karaoke (security)",
+      "type": "positive",
+      "priority": "P0",
+      "status": "implemented",
+      "automation": {
+        "layer": "unit",
+        "ref": "backend/tests/test_system.py::test_ticket_workflow_and_transitions"
+      }
+    },
+    {
+      "id": "TC-05.02.01.02",
+      "ac_id": "AC-05.02.01",
+      "us_id": "US-05.02",
+      "uc_id": "UC-05",
+      "feature_id": "FT-04",
+      "title": "Đánh giá độ chính xác phân loại phiếu trên tập 30 mẫu chuẩn hóa",
+      "type": "e2e",
+      "priority": "P1",
+      "status": "implemented",
+      "automation": {
+        "layer": "eval",
+        "ref": "ticket_classification_benchmark"
+      }
+    },
+    {
+      "id": "TC-06.01.01.01",
+      "ac_id": "AC-06.01.01",
+      "us_id": "US-06.01",
+      "uc_id": "UC-06",
+      "feature_id": "FT-04",
+      "title": "Cư dân kiểm tra trạng thái phiếu vừa tạo qua hội thoại",
+      "type": "positive",
+      "priority": "P0",
+      "status": "implemented",
+      "automation": {
+        "layer": "eval",
+        "ref": "SC-17"
+      }
+    },
+    {
+      "id": "TC-06.01.01.02",
+      "ac_id": "AC-06.01.01",
+      "us_id": "US-06.01",
+      "uc_id": "UC-06",
+      "feature_id": "FT-04",
+      "title": "Cư dân không thể xem chi tiết phiếu của cư dân khác qua mã phiếu",
+      "type": "security",
+      "priority": "P1",
+      "status": "planned",
+      "automation": {
+        "layer": "unit",
+        "ref": ""
+      }
+    },
+    {
+      "id": "TC-08.01.01.01",
+      "ac_id": "AC-08.01.01",
+      "us_id": "US-08.01",
+      "uc_id": "UC-08",
+      "feature_id": "FT-04",
+      "title": "Unit test phân công KTV và chuyển trạng thái đầy đủ new -> acknowledged -> in_progress -> done -> closed",
+      "type": "positive",
+      "priority": "P0",
+      "status": "implemented",
+      "automation": {
+        "layer": "unit",
+        "ref": "backend/tests/test_system.py::test_ticket_workflow_and_transitions"
+      }
+    },
+    {
+      "id": "TC-08.01.01.02",
+      "ac_id": "AC-08.01.01",
+      "us_id": "US-08.01",
+      "uc_id": "UC-08",
+      "feature_id": "FT-04",
+      "title": "Hội thoại BQL phân công KTV 1 cho TK-0201 và chuyển sang đang xử lý",
+      "type": "positive",
+      "priority": "P0",
+      "status": "implemented",
+      "automation": {
+        "layer": "eval",
+        "ref": "SC-21"
+      }
+    },
+    {
+      "id": "TC-08.01.02.01",
+      "ac_id": "AC-08.01.02",
+      "us_id": "US-08.01",
+      "uc_id": "UC-08",
+      "feature_id": "FT-04",
+      "title": "Chặn chuyển trực tiếp trạng thái phiếu từ new sang done",
+      "type": "negative",
+      "priority": "P0",
+      "status": "implemented",
+      "automation": {
+        "layer": "unit",
+        "ref": "backend/tests/test_system.py::test_ticket_workflow_and_transitions"
+      }
+    },
+    {
+      "id": "TC-08.01.02.02",
+      "ac_id": "AC-08.01.02",
+      "us_id": "US-08.01",
+      "uc_id": "UC-08",
+      "feature_id": "FT-04",
+      "title": "Chặn cư dân thực hiện phân công kỹ thuật viên",
+      "type": "security",
+      "priority": "P0",
+      "status": "implemented",
+      "automation": {
+        "layer": "unit",
+        "ref": "backend/tests/test_system.py::test_ticket_workflow_and_transitions"
+      }
+    },
+    {
+      "id": "TC-09.01.01.01",
+      "ac_id": "AC-09.01.01",
+      "us_id": "US-09.01",
+      "uc_id": "UC-09",
+      "feature_id": "FT-05",
+      "title": "Đối chiếu thống kê bookings và tickets khớp 100% câu lệnh SQL",
+      "type": "positive",
+      "priority": "P0",
+      "status": "implemented",
+      "automation": {
+        "layer": "unit",
+        "ref": "backend/tests/test_system.py::test_knowledge_rag_and_grounded_reports"
+      }
+    },
+    {
+      "id": "TC-09.02.01.01",
+      "ac_id": "AC-09.02.01",
+      "us_id": "US-09.02",
+      "uc_id": "UC-09",
+      "feature_id": "FT-05",
+      "title": "Báo cáo nháp create_report_draft chứa chính xác tổng số booking và ticket SQL",
+      "type": "positive",
+      "priority": "P0",
+      "status": "implemented",
+      "automation": {
+        "layer": "unit",
+        "ref": "backend/tests/test_system.py::test_knowledge_rag_and_grounded_reports"
+      }
+    },
+    {
+      "id": "TC-09.02.01.02",
+      "ac_id": "AC-09.02.01",
+      "us_id": "US-09.02",
+      "uc_id": "UC-09",
+      "feature_id": "FT-05",
+      "title": "Hội thoại BQL yêu cầu tổng hợp báo cáo vận hành trong tuần",
+      "type": "positive",
+      "priority": "P0",
+      "status": "implemented",
+      "automation": {
+        "layer": "eval",
+        "ref": "SC-22"
+      }
+    },
+    {
+      "id": "TC-09.02.01.03",
+      "ac_id": "AC-09.02.01",
+      "us_id": "US-09.02",
+      "uc_id": "UC-09",
+      "feature_id": "FT-05",
+      "title": "BQL chỉnh sửa nội dung báo cáo nháp và duyệt sang trạng thái approved",
+      "type": "positive",
+      "priority": "P1",
+      "status": "planned",
+      "automation": {
+        "layer": "api",
+        "ref": ""
+      }
+    }
+  ]
+}

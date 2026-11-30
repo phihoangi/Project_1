@@ -1,0 +1,277 @@
+feature:
+  id: FT-04
+  name: "Bảo trì & Phản ánh Sự cố (Maintenance & Tickets)"
+  status: active
+  description: >-
+    Tiếp nhận sự cố/phản ánh của cư dân bằng ngôn ngữ tự nhiên, tự động hỏi bổ sung vị trí/mô tả,
+    gợi ý phân loại và mức độ ưu tiên, tạo phiếu qua bước xác nhận, theo dõi trạng thái cá nhân
+    và hỗ trợ BQL phân công kỹ thuật viên, cập nhật vòng đời phiếu.
+  fr_refs: [FR-08, FR-09, FR-10, FR-11]
+  nfr_refs: [NFR-01, NFR-02, NFR-03]
+  tools:
+    - suggest_ticket_classification
+    - create_ticket
+    - get_ticket_status
+    - assign_ticket
+    - update_ticket_status
+  code_refs:
+    - backend/app/services/ticket_service.py
+    - backend/app/agent/tools.py
+    - backend/app/api/routes.py
+    - frontend/src/pages/resident/MyTicketsPage.tsx
+    - frontend/src/pages/manager/TicketsManagePage.tsx
+
+use_cases:
+  - id: UC-05
+    name: "Gửi yêu cầu bảo trì / phản ánh qua AI Agent"
+    actors: [Resident, AI Agent]
+    goal: >-
+      Cho phép cư dân gửi báo hỏng/phản ánh tự nhiên; Agent thu thập đủ vị trí và mô tả,
+      gợi ý phân loại & độ ưu tiên, sau đó tạo phiếu sau khi cư dân xác nhận.
+    user_stories:
+      - id: US-05.01
+        title: "Hỏi bổ sung thông tin sự cố còn thiếu và tạo phiếu có xác nhận"
+        story: >-
+          Là Cư dân, tôi muốn báo sự cố bằng câu nói ngắn gọn; nếu thiếu vị trí thì AI Agent
+          hỏi thêm và hiển thị phiếu tóm tắt để tôi xác nhận trước khi gửi lên BQL.
+        acceptance_criteria:
+          - id: AC-05.01.01
+            title: "Khi thiếu vị trí sự cố, Agent hỏi bổ sung trước khi tạo ConfirmCard"
+            rules: [FR-08, NFR-02]
+            given: "Cư dân báo hỏng nhưng không nêu vị trí cụ thể"
+            when: "Cư dân gửi mô tả sự cố lần đầu, sau đó bổ sung vị trí và xác nhận"
+            then: >-
+              Lượt 1 không tạo pending_action và hỏi rõ vị trí; lượt 2 tạo ConfirmCard (create_ticket);
+              sau khi xác nhận sinh mã phiếu TK-xxxx ở trạng thái 'new'.
+            test_cases:
+              - id: TC-05.01.01.01
+                title: "Luồng API báo hỏng đèn thiếu vị trí -> hỏi bổ sung -> xác nhận tạo phiếu TK"
+                type: e2e
+                priority: P0
+                preconditions: "Cư dân an.s203@oceanpark.demo đã đăng nhập"
+                steps:
+                  - "Lượt 1: Gửi 'Đèn chiếu sáng bị hỏng không sáng'"
+                  - "Lượt 2: Gửi 'Sân bóng rổ gần tòa S2.03' trên cùng thread_id"
+                  - "Xác nhận confirm_chat_action(approved=True)"
+                expected: "Lượt 1 yêu cầu 'vị trí' (pending_action=None); lượt 2 tạo pending_action='create_ticket'; xác nhận trả mã 'TK-'."
+                automation:
+                  layer: api
+                  ref: "backend/tests/test_system.py::test_api_rbac_and_chat_human_in_the_loop"
+                status: implemented
+
+              - id: TC-05.01.01.02
+                title: "Kịch bản báo hỏng vòi nước khu BBQ thiếu vị trí cụ thể"
+                type: positive
+                priority: P0
+                preconditions: "Đăng nhập cư dân an.s203@oceanpark.demo"
+                steps:
+                  - "Lượt 1: Gửi 'Khu BBQ bị hỏng vòi nước rồi'"
+                  - "Lượt 2: Gửi 'Ở bếp nướng BBQ số 3 Công viên San Hô' và xác nhận"
+                expected: "Lượt 1 hỏi vị trí cụ thể; lượt 2 tạo phiếu thành công có mã 'TK-'."
+                automation:
+                  layer: eval
+                  ref: "SC-15"
+                status: implemented
+
+          - id: AC-05.01.02
+            title: "Khi đủ mô tả và vị trí, Agent gợi ý phân loại và tạo phiếu sau xác nhận"
+            rules: [FR-08, FR-09, NFR-02]
+            given: "Cư dân mô tả sự cố kèm rõ vị trí"
+            when: "Cư dân gửi tin nhắn và xác nhận ConfirmCard"
+            then: "Agent đề xuất đúng loại sự cố (bảo trì / vệ sinh / an ninh / góp ý) và tạo phiếu mã TK-xxxx."
+            test_cases:
+              - id: TC-05.01.02.01
+                title: "Báo hỏng đèn pha sân bóng rổ S2.03 đủ thông tin -> gợi ý bảo trì -> tạo phiếu"
+                type: positive
+                priority: P0
+                preconditions: "Đăng nhập cư dân ha.s110@oceanpark.demo"
+                steps:
+                  - "Gửi 'Đèn pha ở sân bóng rổ 1 gần tòa S2.03 bị cháy không sáng'"
+                  - "Xác nhận pending_action='create_ticket'"
+                expected: "Phản hồi chứa mã 'TK-' và phân loại 'bảo trì'."
+                automation:
+                  layer: eval
+                  ref: "SC-16"
+                status: implemented
+
+              - id: TC-05.01.02.02
+                title: "Báo rác sinh hoạt bốc mùi tại chòi BBQ 2 -> gợi ý vệ sinh -> tạo phiếu"
+                type: positive
+                priority: P0
+                preconditions: "Đăng nhập cư dân ha.s110@oceanpark.demo"
+                steps:
+                  - "Gửi 'Rác sinh hoạt bốc mùi hôi tại chòi BBQ số 2 Hồ Ngọc Trai'"
+                  - "Xác nhận pending_action='create_ticket'"
+                expected: "Phản hồi chứa mã 'TK-' và phân loại 'vệ sinh'."
+                automation:
+                  layer: eval
+                  ref: "SC-17"
+                status: implemented
+
+      - id: US-05.02
+        title: "Tự động gợi ý phân loại và mức độ ưu tiên sự cố"
+        story: >-
+          Là Ban quản lý, tôi muốn hệ thống tự động gợi ý phân loại và mức ưu tiên (đặc biệt gắn
+          'urgent' cho sự cố cháy nổ/chập điện/ngập/kẹt thang máy) để ưu tiên xử lý nhanh.
+        acceptance_criteria:
+          - id: AC-05.02.01
+            title: "Bộ phân loại rule-based phân đúng 4 nhóm và 4 mức ưu tiên, đạt độ chính xác >= 80%"
+            rules: [FR-09]
+            given: "Văn bản mô tả sự cố và vị trí bằng tiếng Việt"
+            when: "Gọi ticket_service.classify_ticket(description, location)"
+            then: >-
+              Trả về đúng category thuộc {maintenance, cleaning, security, feedback} và
+              priority thuộc {low, medium, high, urgent}; đạt >= 80% trên 30 mẫu benchmark.
+            test_cases:
+              - id: TC-05.02.01.01
+                title: "Unit test phân loại đúng sự cố chập điện (urgent), rác thải (cleaning) và karaoke (security)"
+                type: positive
+                priority: P0
+                preconditions: "Module ticket_service sẵn sàng"
+                steps:
+                  - "classify_ticket('Tủ điện hành lang chập điện tóe lửa và có khói', 'Tầng 5 S2.03')"
+                  - "classify_ticket('Rác sinh hoạt bốc mùi hôi chưa dọn ở chòi nướng', 'BBQ 01')"
+                  - "classify_ticket('Căn hộ mở karaoke gây ồn sau 23h đêm', 'Tòa S1.10')"
+                expected: "Lần lượt trả về (maintenance, urgent), (cleaning), và (security)."
+                automation:
+                  layer: unit
+                  ref: "backend/tests/test_system.py::test_ticket_workflow_and_transitions"
+                status: implemented
+
+              - id: TC-05.02.01.02
+                title: "Đánh giá độ chính xác phân loại phiếu trên tập 30 mẫu chuẩn hóa"
+                type: e2e
+                priority: P1
+                preconditions: "Tập 30 mẫu trong backend/eval/scenarios.yaml"
+                steps:
+                  - "Chạy python -m eval.run_eval để đo category accuracy, priority accuracy và joint accuracy"
+                expected: "Độ chính xác category và priority đạt >= 80%."
+                automation:
+                  layer: eval
+                  ref: "ticket_classification_benchmark"
+                status: implemented
+
+  - id: UC-06
+    name: "Theo dõi trạng thái phiếu yêu cầu cá nhân"
+    actors: [Resident, AI Agent]
+    goal: "Cho phép cư dân tra cứu danh sách và tiến độ xử lý các phiếu bảo trì/phản ánh do mình gửi."
+    user_stories:
+      - id: US-06.01
+        title: "Tra cứu danh sách và trạng thái phiếu cá nhân"
+        story: >-
+          Là Cư dân, tôi muốn kiểm tra trạng thái các phiếu mình đã gửi qua hội thoại hoặc màn hình
+          Phiếu của tôi để biết BQL đã tiếp nhận hay hoàn thành chưa.
+        acceptance_criteria:
+          - id: AC-06.01.01
+            title: "Cư dân chỉ nhìn thấy các phiếu thuộc tài khoản của chính mình"
+            rules: [FR-10, NFR-03]
+            given: "Cư dân đã tạo tối thiểu 1 phiếu yêu cầu"
+            when: "Cư dân hỏi trạng thái phiếu qua Agent hoặc gọi GET /api/tickets/me"
+            then: "Hệ thống trả về đúng danh sách mã TK- và trạng thái của cư dân đó, không hiển thị phiếu người khác."
+            test_cases:
+              - id: TC-06.01.01.01
+                title: "Cư dân kiểm tra trạng thái phiếu vừa tạo qua hội thoại"
+                type: positive
+                priority: P0
+                preconditions: "Cư dân ha.s110@oceanpark.demo vừa tạo phiếu thành công"
+                steps:
+                  - "Gửi tin nhắn: 'Kiểm tra trạng thái phiếu của tôi'"
+                expected: "Agent gọi get_ticket_status và trả về danh sách có mã 'TK-'."
+                automation:
+                  layer: eval
+                  ref: "SC-17"
+                status: implemented
+
+              - id: TC-06.01.01.02
+                title: "Cư dân không thể xem chi tiết phiếu của cư dân khác qua mã phiếu"
+                type: security
+                priority: P1
+                preconditions: "Phiếu TK-A thuộc Cư dân A; đăng nhập Cư dân B"
+                steps:
+                  - "Gọi ticket_service.get_ticket_status(db, user=resident_b, ticket_code='TK-A')"
+                expected: "Không trả về nội dung phiếu TK-A của Cư dân A."
+                automation:
+                  layer: unit
+                  ref: ""
+                status: planned
+
+  - id: UC-08
+    name: "Tiếp nhận, phân công kỹ thuật viên & Cập nhật phiếu (BQL)"
+    actors: [BQL, AI Agent]
+    goal: >-
+      Cho phép BQL xem toàn bộ phiếu, phân công kỹ thuật viên theo chuyên môn và cập nhật trạng thái
+      theo đúng vòng đời quy định.
+    user_stories:
+      - id: US-08.01
+        title: "Phân công kỹ thuật viên và cập nhật trạng thái phiếu theo luồng hợp lệ"
+        story: >-
+          Là Ban quản lý, tôi muốn phân công kỹ thuật viên xử lý phiếu và cập nhật tiến độ
+          (new -> acknowledged -> in_progress -> done -> closed) để kiểm soát chất lượng dịch vụ.
+        acceptance_criteria:
+          - id: AC-08.01.01
+            title: "Phân công KTV tự động chuyển trạng thái new -> acknowledged và cho phép đi hết vòng đời"
+            rules: [FR-11]
+            given: "BQL đã đăng nhập và tồn tại phiếu trạng thái new cùng kỹ thuật viên khả dụng"
+            when: "BQL gọi assign_ticket rồi cập nhật trạng thái lần lượt sang in_progress -> done -> closed"
+            then: "Hệ thống lưu ticket_assignments, ticket_status_history và cập nhật đúng trạng thái ở từng bước."
+            test_cases:
+              - id: TC-08.01.01.01
+                title: "Unit test phân công KTV và chuyển trạng thái đầy đủ new -> acknowledged -> in_progress -> done -> closed"
+                type: positive
+                priority: P0
+                preconditions: "Tồn tại phiếu mới tạo và tài khoản manager"
+                steps:
+                  - "Gọi assign_ticket(db, manager, tcode, technician_id=1) -> kiểm tra status == 'acknowledged'"
+                  - "Gọi update_ticket_status tuần tự sang 'in_progress', 'done', 'closed'"
+                expected: "Tất cả bước đều trả về ok == True và trạng thái cập nhật chính xác."
+                automation:
+                  layer: unit
+                  ref: "backend/tests/test_system.py::test_ticket_workflow_and_transitions"
+                status: implemented
+
+              - id: TC-08.01.01.02
+                title: "Hội thoại BQL phân công KTV 1 cho TK-0201 và chuyển sang đang xử lý"
+                type: positive
+                priority: P0
+                preconditions: "Đăng nhập BQL bql@oceanpark.demo; tồn tại phiếu TK-0201"
+                steps:
+                  - "Lượt 1: Gửi 'Phân công KTV 1 xử lý phiếu TK-0201'"
+                  - "Lượt 2: Gửi 'Cập nhật trạng thái phiếu TK-0201 sang đang xử lý'"
+                expected: "Phản hồi xác nhận phân công và trạng thái 'đang xử lý' cho 'TK-0201'."
+                automation:
+                  layer: eval
+                  ref: "SC-21"
+                status: implemented
+
+          - id: AC-08.01.02
+            title: "Chặn chuyển trạng thái nhảy cóc trái phép và chặn vai trò không phải BQL"
+            rules: [FR-11, NFR-03]
+            given: "Phiếu đang ở trạng thái new"
+            when: "BQL cố chuyển trực tiếp new -> done, hoặc Cư dân cố gọi assign_ticket"
+            then: "Hệ thống từ chối với INVALID_STATUS_TRANSITION hoặc FORBIDDEN_ROLE."
+            test_cases:
+              - id: TC-08.01.02.01
+                title: "Chặn chuyển trực tiếp trạng thái phiếu từ new sang done"
+                type: negative
+                priority: P0
+                preconditions: "Phiếu đang có status == 'new'"
+                steps:
+                  - "Gọi ticket_service.update_ticket_status(db, manager, tcode, status='done')"
+                expected: "Trả về ok == False và error_code == 'INVALID_STATUS_TRANSITION'."
+                automation:
+                  layer: unit
+                  ref: "backend/tests/test_system.py::test_ticket_workflow_and_transitions"
+                status: implemented
+
+              - id: TC-08.01.02.02
+                title: "Chặn cư dân thực hiện phân công kỹ thuật viên"
+                type: security
+                priority: P0
+                preconditions: "Đăng nhập tài khoản resident"
+                steps:
+                  - "Gọi ticket_service.assign_ticket(db, resident, tcode, technician_id=1)"
+                expected: "Trả về ok == False và error_code == 'FORBIDDEN_ROLE'."
+                automation:
+                  layer: unit
+                  ref: "backend/tests/test_system.py::test_ticket_workflow_and_transitions"
+                status: implemented

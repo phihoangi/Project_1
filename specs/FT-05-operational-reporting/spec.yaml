@@ -1,0 +1,109 @@
+feature:
+  id: FT-05
+  name: "Thống kê & Báo cáo Vận hành (Analytics & Reporting)"
+  status: active
+  description: >-
+    Truy vấn số liệu vận hành thực tế trực tiếp từ cơ sở dữ liệu (lượt đặt/hủy tiện ích,
+    phiếu theo phân loại và trạng thái) và hỗ trợ BQL tạo bản báo cáo nháp tiếng Việt bằng AI
+    tuyệt đối không bịa số liệu, kèm quy trình chỉnh sửa và duyệt báo cáo.
+  fr_refs: [FR-12, FR-13]
+  nfr_refs: [NFR-01, NFR-03]
+  tools:
+    - get_operational_statistics
+  code_refs:
+    - backend/app/services/report_service.py
+    - backend/app/agent/tools.py
+    - backend/app/api/routes.py
+    - frontend/src/pages/manager/DashboardPage.tsx
+    - frontend/src/pages/manager/ReportsPage.tsx
+
+use_cases:
+  - id: UC-09
+    name: "Xem thống kê & Tạo báo cáo vận hành nháp với AI (BQL)"
+    actors: [BQL, AI Agent]
+    goal: >-
+      Cung cấp số liệu thống kê chính xác từ CSDL và sinh bản báo cáo vận hành nháp bằng
+      tiếng Việt để BQL rà soát, chỉnh sửa và phê duyệt.
+    user_stories:
+      - id: US-09.01
+        title: "Truy vấn số liệu thống kê vận hành chính xác từ CSDL"
+        story: >-
+          Là Ban quản lý, tôi muốn xem số liệu thống kê lịch đặt tiện ích và phiếu sự cố trong một
+          khoảng thời gian bất kỳ khớp tuyệt đối với dữ liệu trong CSDL.
+        acceptance_criteria:
+          - id: AC-09.01.01
+            title: "Số liệu trả về từ get_operational_statistics khớp 100% truy vấn SQL trực tiếp"
+            rules: [FR-12, NFR-01]
+            given: "CSDL chứa các bản ghi bookings và tickets trong khoảng [start_date, end_date]"
+            when: "BQL gọi report_service.get_operational_statistics(db, start_date, end_date)"
+            then: "Tổng lượt đặt chỗ và tổng số phiếu khớp chính xác 100% với câu lệnh COUNT trên SQL."
+            test_cases:
+              - id: TC-09.01.01.01
+                title: "Đối chiếu thống kê bookings và tickets khớp 100% câu lệnh SQL"
+                type: positive
+                priority: P0
+                preconditions: "CSDL đã seed dữ liệu booking và ticket trong 30 ngày gần nhất"
+                steps:
+                  - "Gọi report_service.get_operational_statistics(db, today-30d, today+5d)"
+                  - "Chạy truy vấn SQL trực tiếp đếm Booking và Ticket trong cùng khoảng ngày"
+                expected: "stats['bookings']['total'] == sql_booking_count và stats['tickets']['total'] == sql_ticket_count."
+                automation:
+                  layer: unit
+                  ref: "backend/tests/test_system.py::test_knowledge_rag_and_grounded_reports"
+                status: implemented
+
+      - id: US-09.02
+        title: "Sinh báo cáo vận hành nháp bằng AI, chỉnh sửa và duyệt"
+        story: >-
+          Là Ban quản lý, tôi muốn yêu cầu AI tạo bản báo cáo vận hành nháp từ số liệu đã tính,
+          chỉnh sửa nội dung Markdown nếu cần và bấm duyệt lưu chính thức.
+        acceptance_criteria:
+          - id: AC-09.02.01
+            title: "Báo cáo nháp chứa đúng số liệu thật từ CSDL (0 số liệu bịa) và hỗ trợ chỉnh sửa/duyệt"
+            rules: [FR-13, NFR-01, NFR-03]
+            given: "BQL yêu cầu tạo báo cáo nháp qua giao diện hoặc hội thoại"
+            when: "Hệ thống gọi create_report_draft / get_operational_statistics, sau đó BQL cập nhật và duyệt"
+            then: >-
+              Bản báo cáo nháp chứa đúng tổng lượt đặt và tổng số phiếu từ DB;
+              BQL chỉnh sửa (PUT /api/reports/{id}) và duyệt (POST /api/reports/{id}/approve) chuyển trạng thái 'approved'.
+            test_cases:
+              - id: TC-09.02.01.01
+                title: "Báo cáo nháp create_report_draft chứa chính xác tổng số booking và ticket SQL"
+                type: positive
+                priority: P0
+                preconditions: "Tài khoản manager và dữ liệu seed trong khoảng [today-30d, today+5d]"
+                steps:
+                  - "Gọi report_service.create_report_draft(db, manager, start_d, end_d)"
+                  - "Kiểm tra sự xuất hiện của sql_booking_count và sql_ticket_count trong draft_markdown"
+                expected: "Cả hai giá trị số liệu thực đều có mặt chính xác trong draft_markdown."
+                automation:
+                  layer: unit
+                  ref: "backend/tests/test_system.py::test_knowledge_rag_and_grounded_reports"
+                status: implemented
+
+              - id: TC-09.02.01.02
+                title: "Hội thoại BQL yêu cầu tổng hợp báo cáo vận hành trong tuần"
+                type: positive
+                priority: P0
+                preconditions: "Đăng nhập BQL bql@oceanpark.demo"
+                steps:
+                  - "Gửi 'Tổng hợp báo cáo tình hình sử dụng tiện ích và xử lý phản ánh trong tuần này'"
+                expected: "Phản hồi chứa tiêu đề 'BÁO CÁO VẬN HÀNH' và chỉ số 'Tổng số lượt đặt chỗ'."
+                automation:
+                  layer: eval
+                  ref: "SC-22"
+                status: implemented
+
+              - id: TC-09.02.01.03
+                title: "BQL chỉnh sửa nội dung báo cáo nháp và duyệt sang trạng thái approved"
+                type: positive
+                priority: P1
+                preconditions: "Đã có báo cáo nháp ở trạng thái draft"
+                steps:
+                  - "Gửi PUT /api/reports/{id} với nội dung final_markdown đã chỉnh sửa"
+                  - "Gửi POST /api/reports/{id}/approve bằng token BQL"
+                expected: "Báo cáo lưu đúng final_markdown và status chuyển sang 'approved'."
+                automation:
+                  layer: api
+                  ref: ""
+                status: planned
