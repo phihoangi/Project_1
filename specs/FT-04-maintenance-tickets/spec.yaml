@@ -192,8 +192,8 @@ use_cases:
                 expected: "Không trả về nội dung phiếu TK-A của Cư dân A."
                 automation:
                   layer: unit
-                  ref: ""
-                status: planned
+                  ref: "backend/tests/test_spec_coverage.py::test_ft04_resident_cannot_view_other_resident_ticket"
+                status: implemented
 
   - id: UC-08
     name: "Tiếp nhận, phân công kỹ thuật viên & Cập nhật phiếu (BQL)"

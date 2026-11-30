@@ -1,6 +1,8 @@
 # Hệ thống AI Agent hỗ trợ cư dân và quản lý dịch vụ khu đô thị
 
-> Bối cảnh mô phỏng: Vinhomes Ocean Park 1
+[![CI Pipeline](https://github.com/phihoangi/Project_1/actions/workflows/ci.yml/badge.svg)](https://github.com/phihoangi/Project_1/actions/workflows/ci.yml)
+
+> Bối cảnh mô phỏng: Vinhomes Ocean Park 1 · Quy trình **Spec-Driven (`specs/`)** & **DevOps Local-First (`docs/06-quy-trinh-devops.md`)**
 
 ## 1. Tóm tắt dự án
 
@@ -323,7 +325,24 @@ cd backend
 python -m pytest -v
 
 # 2. Chạy bộ 22 kịch bản hội thoại + 30 mẫu phân loại phiếu + đối chiếu báo cáo SQL
-python -m eval.run_eval
+python -m eval.run_eval --check
 ```
+
+### 18.4. Khởi chạy bằng Docker Compose & Quy trình DevOps (Local-First)
+
+```bash
+# 1. Sao chép file biến môi trường và khởi chạy toàn bộ hệ thống (Backend + Frontend Nginx)
+cp .env.example .env
+docker compose up --build
+```
+
+- Giao diện Web: `http://localhost:5173` · Swagger API: `http://localhost:8000/docs` · Healthcheck: `http://localhost:8000/api/health`
+- Chạy trọn bộ kiểm tra CI tại local trước khi commit/push:
+  - **Windows PowerShell:** `.\scripts\dev.ps1 check`
+  - **Linux / macOS / Git Bash:** `make check`
+- Tài liệu chi tiết:
+  - Quy trình DevOps, CI/CD & Versioning: [docs/06-quy-trinh-devops.md](docs/06-quy-trinh-devops.md)
+  - Đặc tả Spec & Ma trận truy vết (`FT → UC → US → AC → TC`): [specs/TRACEABILITY_MATRIX.md](specs/TRACEABILITY_MATRIX.md)
+  - Lịch sử phiên bản: [CHANGELOG.md](CHANGELOG.md)
 
 

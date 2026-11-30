@@ -167,5 +167,37 @@ def run_evaluation() -> dict[str, Any]:
 
 
 if __name__ == "__main__":
+    import argparse
+    import sys
+
+    parser = argparse.ArgumentParser(description="Chạy bộ đánh giá AI Agent & RAG (Ocean Park 1)")
+    parser.add_argument("--check", action="store_true", help="Bật Quality Gate cho CI (fail nếu dưới ngưỡng)")
+    parser.add_argument("--min-pass-rate", type=float, default=85.0, help="Ngưỡng tối thiểu pass rate kịch bản (%%)")
+    parser.add_argument("--min-classify-acc", type=float, default=80.0, help="Ngưỡng tối thiểu độ chính xác phân loại (%%)")
+    parser.add_argument("--out", type=str, default="", help="Lưu kết quả JSON ra tệp")
+    cli_args = parser.parse_args()
+
     res = run_evaluation()
-    print(json.dumps(res, ensure_ascii=False, indent=2))
+    output_text = json.dumps(res, ensure_ascii=False, indent=2)
+    print(output_text)
+
+    if cli_args.out:
+        out_path = Path(cli_args.out)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(output_text + "\n", encoding="utf-8")
+
+    if cli_args.check:
+        failures: list[str] = []
+        pass_rate = res["conversation_scenarios"]["pass_rate_percent"]
+        cat_acc = res["ticket_classification"]["category_accuracy_percent"]
+        grounding = res["report_grounding"]["grounding_accuracy_percent"]
+        if pass_rate < cli_args.min_pass_rate:
+            failures.append(f"Conversation pass rate {pass_rate}% < {cli_args.min_pass_rate}%")
+        if cat_acc < cli_args.min_classify_acc:
+            failures.append(f"Classification category accuracy {cat_acc}% < {cli_args.min_classify_acc}%")
+        if grounding < 100.0:
+            failures.append(f"SQL report grounding accuracy {grounding}% < 100.0%")
+        if failures:
+            for msg in failures:
+                print(f"[QUALITY GATE FAILED] {msg}", file=sys.stderr)
+            raise SystemExit(1)

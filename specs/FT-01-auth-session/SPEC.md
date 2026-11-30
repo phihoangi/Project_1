@@ -40,7 +40,7 @@
 | TC ID | Tên Test Case | Loại | ƯT | Các bước / Đầu vào | Kết quả mong đợi | Kiểm thử | Trạng thái |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `TC-01.01.01.01` | Đăng nhập tài khoản cư dân hợp lệ và giải mã JWT thành công | `positive` | `P0` | Gửi LoginRequest(email='an.s203@oceanpark.demo', password='demo123') tới login(); Gọi get_current_user() với Bearer token nhận được | Nhận được access_token khác rỗng và user.role == 'resident'. | `api` (`backend/tests/test_system.py::test_api_rbac_and_chat_human_in_the_loop`) | `implemented` |
-| `TC-01.01.01.02` | Đăng nhập sai mật khẩu bị từ chối với HTTP 401 | `negative` | `P1` | Gửi POST /api/auth/login với email='an.s203@oceanpark.demo', password='wrong_password' | Hệ thống trả về HTTP 401 Unauthorized cùng thông báo lỗi rõ ràng. | `api` | `planned` |
+| `TC-01.01.01.02` | Đăng nhập sai mật khẩu bị từ chối với HTTP 401 | `negative` | `P1` | Gửi POST /api/auth/login với email='an.s203@oceanpark.demo', password='wrong_password' | Hệ thống trả về HTTP 401 Unauthorized cùng thông báo lỗi rõ ràng. | `api` (`backend/tests/test_spec_coverage.py::test_ft01_login_invalid_password_returns_401`) | `implemented` |
 
 ##### `AC-01.01.02` — Chuyển đổi nhanh tài khoản mô phỏng cập nhật đúng vai trò và phân khu *(Quy tắc: FR-01)*
 
@@ -50,7 +50,7 @@
 
 | TC ID | Tên Test Case | Loại | ƯT | Các bước / Đầu vào | Kết quả mong đợi | Kiểm thử | Trạng thái |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `TC-01.01.02.01` | Chuyển nhanh từ tài khoản Cư dân sang tài khoản Ban quản lý | `positive` | `P1` | Gọi GET /api/auth/demo-accounts để lấy id tài khoản BQL; Gọi POST /api/auth/switch với user_id của BQL; Gọi GET /api/auth/me với token mới | Trả về token mới và thông tin user có role == 'manager'. | `api` | `planned` |
+| `TC-01.01.02.01` | Chuyển nhanh từ tài khoản Cư dân sang tài khoản Ban quản lý | `positive` | `P1` | Gọi GET /api/auth/demo-accounts để lấy id tài khoản BQL; Gọi POST /api/auth/switch với user_id của BQL; Gọi GET /api/auth/me với token mới | Trả về token mới và thông tin user có role == 'manager'. | `api` (`backend/tests/test_spec_coverage.py::test_ft01_quick_switch_to_manager_updates_jwt`) | `implemented` |
 
 #### US-01.02: Kiểm soát phân quyền RBAC và bảo vệ ngữ cảnh phiên từ Server
 
@@ -75,4 +75,4 @@
 
 | TC ID | Tên Test Case | Loại | ƯT | Các bước / Đầu vào | Kết quả mong đợi | Kiểm thử | Trạng thái |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `TC-01.02.02.01` | Cư dân B không được xem lịch sử hội thoại của Cư dân A | `security` | `P1` | Đăng nhập với tài khoản Cư dân B; Gửi GET /api/chat/threads/T1 bằng JWT của Cư dân B | Trả về HTTP 403 Forbidden. | `api` | `planned` |
+| `TC-01.02.02.01` | Cư dân B không được xem lịch sử hội thoại của Cư dân A | `security` | `P1` | Đăng nhập với tài khoản Cư dân B; Gửi GET /api/chat/threads/T1 bằng JWT của Cư dân B | Trả về HTTP 403 Forbidden. | `api` (`backend/tests/test_spec_coverage.py::test_ft01_thread_history_forbidden_for_other_resident`) | `implemented` |

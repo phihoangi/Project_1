@@ -1,0 +1,19 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: check-yaml
+      - id: check-json
+      - id: check-merge-conflict
+      - id: detect-private-key
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+
+  - repo: local
+    hooks:
+      - id: spec-validate
+        name: Validate Spec Hierarchy (FT -> UC -> US -> AC -> TC)
+        entry: python scripts/spec_cli.py validate
+        language: system
+        pass_filenames: false
+        files: ^(specs/|scripts/spec_cli\.py|backend/tests/|backend/eval/)

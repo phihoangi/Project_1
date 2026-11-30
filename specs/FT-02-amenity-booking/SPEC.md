@@ -92,7 +92,7 @@
 | `TC-03.01.01.02` | Kịch bản hội thoại đặt sân cầu lông số 2 đủ thông tin | `positive` | `P0` | Gửi 'Đặt sân cầu lông số 2 lúc 19h tối mai trong 1 tiếng'; Xác nhận pending_action | Tạo đặt chỗ thành công kèm mã 'BK-' và tên 'Sân cầu lông 2'. | `eval` (`SC-01`) | `implemented` |
 | `TC-03.01.01.03` | Kịch bản hội thoại đặt bếp nướng BBQ 02 ca tối cho 5 người | `positive` | `P0` | Gửi 'Đặt bếp nướng BBQ 02 vào ca tối 17:00 ngày mai cho 5 người'; Xác nhận pending_action | Tạo đặt chỗ thành công kèm mã 'BK-' và thông tin 'BBQ'. | `eval` (`SC-02`) | `implemented` |
 | `TC-03.01.01.04` | Kịch bản hội thoại đặt sân tennis 2 buổi sáng đủ thông tin | `positive` | `P1` | Gửi 'Đặt sân tennis 2 lúc 08:00 ngày mai trong 60 phút'; Xác nhận pending_action | Tạo đặt chỗ thành công kèm mã 'BK-' và 'Tennis'. | `eval` (`SC-03`) | `implemented` |
-| `TC-03.01.01.05` | Từ chối xác nhận trên ConfirmCard không ghi booking vào CSDL | `negative` | `P1` | Gọi confirm_chat_action(thread_id, approved=False); Truy vấn bảng bookings | Phản hồi xác nhận đã hủy thao tác đặt chỗ và số lượng booking không tăng. | `api` | `planned` |
+| `TC-03.01.01.05` | Từ chối xác nhận trên ConfirmCard không ghi booking vào CSDL | `negative` | `P1` | Gọi confirm_chat_action(thread_id, approved=False); Truy vấn bảng bookings | Phản hồi xác nhận đã hủy thao tác đặt chỗ và số lượng booking không tăng. | `api` (`backend/tests/test_spec_coverage.py::test_ft02_reject_confirm_card_does_not_create_booking`) | `implemented` |
 
 #### US-03.02: Thu thập thông tin đặt lịch còn thiếu qua hội thoại nhiều lượt
 
@@ -221,5 +221,5 @@
 
 | TC ID | Tên Test Case | Loại | ƯT | Các bước / Đầu vào | Kết quả mong đợi | Kiểm thử | Trạng thái |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `TC-07.01.01.01` | BQL truy vấn và lọc toàn bộ lịch đặt theo ngày và trạng thái | `positive` | `P1` | Gọi GET /api/bookings?status=confirmed bằng token BQL | Trả về HTTP 200 và tất cả bản ghi trả về đều có status == 'confirmed'. | `api` | `planned` |
+| `TC-07.01.01.01` | BQL truy vấn và lọc toàn bộ lịch đặt theo ngày và trạng thái | `positive` | `P1` | Gọi GET /api/bookings?status=confirmed bằng token BQL | Trả về HTTP 200 và tất cả bản ghi trả về đều có status == 'confirmed'. | `api` (`backend/tests/test_spec_coverage.py::test_ft02_manager_list_and_filter_all_bookings`) | `implemented` |
 | `TC-07.01.01.02` | Cư dân bị chặn truy cập danh sách đặt chỗ toàn khu của BQL | `security` | `P0` | Kiểm tra dependency require_role('manager') áp dụng trên GET /api/bookings | Trả về HTTP 403 Forbidden. | `api` (`backend/tests/test_system.py::test_api_rbac_and_chat_human_in_the_loop`) | `implemented` |

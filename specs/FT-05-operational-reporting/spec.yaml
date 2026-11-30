@@ -105,5 +105,5 @@ use_cases:
                 expected: "Báo cáo lưu đúng final_markdown và status chuyển sang 'approved'."
                 automation:
                   layer: api
-                  ref: ""
-                status: planned
+                  ref: "backend/tests/test_spec_coverage.py::test_ft05_manager_edit_and_approve_report"
+                status: implemented

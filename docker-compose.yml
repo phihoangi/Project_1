@@ -1,0 +1,50 @@
+services:
+  backend:
+    image: oceanpark-backend:local
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: oceanpark-backend
+    restart: unless-stopped
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+    environment:
+      APP_ENV: "${APP_ENV:-development}"
+      DATABASE_URL: "sqlite:////app/data/ocean_park_demo.db"
+      CHECKPOINT_DB_PATH: "/app/data/agent_checkpoints.db"
+      JWT_SECRET_KEY: "${JWT_SECRET_KEY:-ocean-park-1-demo-secret-key-2026-project1}"
+      LLM_PROVIDER: "${LLM_PROVIDER:-gemini}"
+      GEMINI_API_KEY: "${GEMINI_API_KEY:-}"
+      GEMINI_MODEL: "${GEMINI_MODEL:-gemini-2.5-flash}"
+      TIMEZONE: "${TIMEZONE:-Asia/Ho_Chi_Minh}"
+    volumes:
+      - ocean_park_data:/app/data
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  frontend:
+    image: oceanpark-frontend:local
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: oceanpark-frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${FRONTEND_PORT:-5173}:80"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/nginx-health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  ocean_park_data:
+    driver: local

@@ -234,8 +234,8 @@ use_cases:
                 expected: "Phản hồi xác nhận đã hủy thao tác đặt chỗ và số lượng booking không tăng."
                 automation:
                   layer: api
-                  ref: ""
-                status: planned
+                  ref: "backend/tests/test_spec_coverage.py::test_ft02_reject_confirm_card_does_not_create_booking"
+                status: implemented
 
       - id: US-03.02
         title: "Thu thập thông tin đặt lịch còn thiếu qua hội thoại nhiều lượt"
@@ -577,8 +577,8 @@ use_cases:
                 expected: "Trả về HTTP 200 và tất cả bản ghi trả về đều có status == 'confirmed'."
                 automation:
                   layer: api
-                  ref: ""
-                status: planned
+                  ref: "backend/tests/test_spec_coverage.py::test_ft02_manager_list_and_filter_all_bookings"
+                status: implemented
 
               - id: TC-07.01.01.02
                 title: "Cư dân bị chặn truy cập danh sách đặt chỗ toàn khu của BQL"

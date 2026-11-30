@@ -88,7 +88,7 @@
 | TC ID | Tên Test Case | Loại | ƯT | Các bước / Đầu vào | Kết quả mong đợi | Kiểm thử | Trạng thái |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `TC-06.01.01.01` | Cư dân kiểm tra trạng thái phiếu vừa tạo qua hội thoại | `positive` | `P0` | Gửi tin nhắn: 'Kiểm tra trạng thái phiếu của tôi' | Agent gọi get_ticket_status và trả về danh sách có mã 'TK-'. | `eval` (`SC-17`) | `implemented` |
-| `TC-06.01.01.02` | Cư dân không thể xem chi tiết phiếu của cư dân khác qua mã phiếu | `security` | `P1` | Gọi ticket_service.get_ticket_status(db, user=resident_b, ticket_code='TK-A') | Không trả về nội dung phiếu TK-A của Cư dân A. | `unit` | `planned` |
+| `TC-06.01.01.02` | Cư dân không thể xem chi tiết phiếu của cư dân khác qua mã phiếu | `security` | `P1` | Gọi ticket_service.get_ticket_status(db, user=resident_b, ticket_code='TK-A') | Không trả về nội dung phiếu TK-A của Cư dân A. | `unit` (`backend/tests/test_spec_coverage.py::test_ft04_resident_cannot_view_other_resident_ticket`) | `implemented` |
 
 ### UC-08: Tiếp nhận, phân công kỹ thuật viên & Cập nhật phiếu (BQL)
 

@@ -6,7 +6,7 @@
     "acceptance_criteria": 27,
     "test_cases": 57,
     "ac_with_tc": 27,
-    "tc_implemented": 50
+    "tc_implemented": 57
   },
   "features": [
     {
@@ -905,10 +905,10 @@
       "title": "Đăng nhập sai mật khẩu bị từ chối với HTTP 401",
       "type": "negative",
       "priority": "P1",
-      "status": "planned",
+      "status": "implemented",
       "automation": {
         "layer": "api",
-        "ref": ""
+        "ref": "backend/tests/test_spec_coverage.py::test_ft01_login_invalid_password_returns_401"
       }
     },
     {
@@ -920,10 +920,10 @@
       "title": "Chuyển nhanh từ tài khoản Cư dân sang tài khoản Ban quản lý",
       "type": "positive",
       "priority": "P1",
-      "status": "planned",
+      "status": "implemented",
       "automation": {
         "layer": "api",
-        "ref": ""
+        "ref": "backend/tests/test_spec_coverage.py::test_ft01_quick_switch_to_manager_updates_jwt"
       }
     },
     {
@@ -965,10 +965,10 @@
       "title": "Cư dân B không được xem lịch sử hội thoại của Cư dân A",
       "type": "security",
       "priority": "P1",
-      "status": "planned",
+      "status": "implemented",
       "automation": {
         "layer": "api",
-        "ref": ""
+        "ref": "backend/tests/test_spec_coverage.py::test_ft01_thread_history_forbidden_for_other_resident"
       }
     },
     {
@@ -1130,10 +1130,10 @@
       "title": "Từ chối xác nhận trên ConfirmCard không ghi booking vào CSDL",
       "type": "negative",
       "priority": "P1",
-      "status": "planned",
+      "status": "implemented",
       "automation": {
         "layer": "api",
-        "ref": ""
+        "ref": "backend/tests/test_spec_coverage.py::test_ft02_reject_confirm_card_does_not_create_booking"
       }
     },
     {
@@ -1400,10 +1400,10 @@
       "title": "BQL truy vấn và lọc toàn bộ lịch đặt theo ngày và trạng thái",
       "type": "positive",
       "priority": "P1",
-      "status": "planned",
+      "status": "implemented",
       "automation": {
         "layer": "api",
-        "ref": ""
+        "ref": "backend/tests/test_spec_coverage.py::test_ft02_manager_list_and_filter_all_bookings"
       }
     },
     {
@@ -1610,10 +1610,10 @@
       "title": "Cư dân không thể xem chi tiết phiếu của cư dân khác qua mã phiếu",
       "type": "security",
       "priority": "P1",
-      "status": "planned",
+      "status": "implemented",
       "automation": {
         "layer": "unit",
-        "ref": ""
+        "ref": "backend/tests/test_spec_coverage.py::test_ft04_resident_cannot_view_other_resident_ticket"
       }
     },
     {
@@ -1730,10 +1730,10 @@
       "title": "BQL chỉnh sửa nội dung báo cáo nháp và duyệt sang trạng thái approved",
       "type": "positive",
       "priority": "P1",
-      "status": "planned",
+      "status": "implemented",
       "automation": {
         "layer": "api",
-        "ref": ""
+        "ref": "backend/tests/test_spec_coverage.py::test_ft05_manager_edit_and_approve_report"
       }
     }
   ]

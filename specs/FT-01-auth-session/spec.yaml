@@ -60,8 +60,8 @@ use_cases:
                 expected: "Hệ thống trả về HTTP 401 Unauthorized cùng thông báo lỗi rõ ràng."
                 automation:
                   layer: api
-                  ref: ""
-                status: planned
+                  ref: "backend/tests/test_spec_coverage.py::test_ft01_login_invalid_password_returns_401"
+                status: implemented
 
           - id: AC-01.01.02
             title: "Chuyển đổi nhanh tài khoản mô phỏng cập nhật đúng vai trò và phân khu"
@@ -82,8 +82,8 @@ use_cases:
                 expected: "Trả về token mới và thông tin user có role == 'manager'."
                 automation:
                   layer: api
-                  ref: ""
-                status: planned
+                  ref: "backend/tests/test_spec_coverage.py::test_ft01_quick_switch_to_manager_updates_jwt"
+                status: implemented
 
       - id: US-01.02
         title: "Kiểm soát phân quyền RBAC và bảo vệ ngữ cảnh phiên từ Server"
@@ -142,5 +142,5 @@ use_cases:
                 expected: "Trả về HTTP 403 Forbidden."
                 automation:
                   layer: api
-                  ref: ""
-                status: planned
+                  ref: "backend/tests/test_spec_coverage.py::test_ft01_thread_history_forbidden_for_other_resident"
+                status: implemented

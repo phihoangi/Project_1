@@ -201,6 +201,24 @@ def validate_specs(repo: SpecRepo) -> tuple[list[str], list[str]]:
 
     pytest_funcs, eval_ids = _collect_existing_test_refs()
 
+    # Check GitHub Spec Kit Constitution
+    constitution_path = REPO_ROOT / ".specify" / "memory" / "constitution.md"
+    if not constitution_path.exists():
+        errors.append("Thiếu tệp Hiến chương Spec Kit '.specify/memory/constitution.md'.")
+    else:
+        const_text = constitution_path.read_text(encoding="utf-8")
+        if "[PROJECT_NAME]" in const_text or "[PRINCIPLE_1_NAME]" in const_text:
+            errors.append("Tệp '.specify/memory/constitution.md' vẫn còn placeholder mẫu chưa điền.")
+
+    required_speckit_files = [
+        "plan.md",
+        "tasks.md",
+        "data-model.md",
+        "quickstart.md",
+        "contracts/api.md",
+        "checklists/requirements.md",
+    ]
+
     def register_id(item_id: str, context: str) -> None:
         if not item_id:
             errors.append(f"[{context}] Thiếu trường 'id'.")
@@ -222,6 +240,11 @@ def validate_specs(repo: SpecRepo) -> tuple[list[str], list[str]]:
             errors.append(f"[{ft_id}] Thiếu 'name'.")
         if not ft["use_cases"]:
             errors.append(f"[{ft_id}] Chức năng phải có ít nhất 1 Use Case (UC).")
+
+        ft_dir = SPECS_DIR / ft["_folder"]
+        for rel_art in required_speckit_files:
+            if not (ft_dir / rel_art).exists():
+                errors.append(f"[{ft_id}] Thiếu tệp chuẩn Spec Kit: specs/{ft['_folder']}/{rel_art}")
 
         for uc in ft["use_cases"]:
             uc_id = uc.get("id", "")
@@ -827,7 +850,7 @@ def _render_traceability_matrix_md(repo: SpecRepo) -> str:
                             for ac in us["acceptance_criteria"]
                         )
                     ),
-                    f"[SPEC.md](./{ft['_folder']}/SPEC.md)",
+                    f"[SPEC](./{ft['_folder']}/SPEC.md) · [plan](./{ft['_folder']}/plan.md) · [tasks](./{ft['_folder']}/tasks.md) · [data](./{ft['_folder']}/data-model.md) · [api](./{ft['_folder']}/contracts/api.md) · [check](./{ft['_folder']}/checklists/requirements.md)",
                 ]
                 for ft in repo.features
             ],
@@ -899,7 +922,7 @@ def _render_test_cases_md(repo: SpecRepo) -> str:
 
 def _export_tcs_csv_text(tcs: list[dict[str, Any]]) -> str:
     buf = io.StringIO()
-    writer = csv.writer(buf)
+    writer = csv.writer(buf, lineterminator="\n")
     writer.writerow([
         "FT_ID",
         "Feature_Name",
@@ -1033,22 +1056,29 @@ def cmd_render(repo: SpecRepo, _args: argparse.Namespace) -> int:
     # 1. Render per-feature SPEC.md
     for ft in repo.features:
         out_path = SPECS_DIR / ft["_folder"] / "SPEC.md"
-        out_path.write_text(_render_feature_md(ft), encoding="utf-8")
+        out_path.write_text(_render_feature_md(ft), encoding="utf-8", newline="\n")
 
     # 2. Render master TRACEABILITY_MATRIX.md
-    (SPECS_DIR / "TRACEABILITY_MATRIX.md").write_text(_render_traceability_matrix_md(repo), encoding="utf-8")
+    (SPECS_DIR / "TRACEABILITY_MATRIX.md").write_text(
+        _render_traceability_matrix_md(repo), encoding="utf-8", newline="\n"
+    )
 
     # 3. Render consolidated TEST_CASES.md
-    (SPECS_DIR / "TEST_CASES.md").write_text(_render_test_cases_md(repo), encoding="utf-8")
+    (SPECS_DIR / "TEST_CASES.md").write_text(
+        _render_test_cases_md(repo), encoding="utf-8", newline="\n"
+    )
 
     # 4. Render JSON index
     (SPECS_DIR / "index.json").write_text(
         json.dumps(_build_index_json(repo), ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
+        newline="\n",
     )
 
     # 5. Render Excel-friendly UTF-8 BOM CSV
-    (SPECS_DIR / "test_cases.csv").write_text(_export_tcs_csv_text(repo.tcs), encoding="utf-8-sig")
+    (SPECS_DIR / "test_cases.csv").write_text(
+        _export_tcs_csv_text(repo.tcs), encoding="utf-8-sig", newline="\n"
+    )
 
     print(
         f"Đã render thành công:\n"

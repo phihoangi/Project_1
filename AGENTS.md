@@ -4,7 +4,9 @@ Mọi hoạt động phân tích, lập trình, kiểm thử và cập nhật t�
 
 ## 1. Nguồn sự thật duy nhất (Single Source of Truth)
 
-- Toàn bộ đặc tả chức năng nằm tại `specs/FT-XX-<slug>/spec.yaml`.
+- **Hiến chương dự án (GitHub Spec Kit Constitution):** `.specify/memory/constitution.md` — quy định 6 nguyên tắc cốt lõi của hệ thống.
+- **Đặc tả chức năng & Kiểm thử:** Toàn bộ đặc tả chức năng nằm tại `specs/FT-XX-<slug>/spec.yaml`.
+- **GitHub Spec Kit Skills:** Đã cài đặt đầy đủ tại `.github/skills/speckit-*` (`/speckit-constitution`, `/speckit-specify`, `/speckit-clarify`, `/speckit-plan`, `/speckit-tasks`, `/speckit-implement`, `/speckit-analyze`, `/speckit-checklist`, `/speckit-converge`) cùng hạ tầng `.specify/`.
 - **Không sửa tay** các tệp sinh tự động: `specs/FT-*/SPEC.md`, `specs/TRACEABILITY_MATRIX.md`, `specs/TEST_CASES.md`, `specs/index.json`, `specs/test_cases.csv`. Luôn sửa `spec.yaml` rồi chạy `python scripts/spec_cli.py render`.
 
 ## 2. Cây Phân cấp & Quy ước ID Bắt buộc

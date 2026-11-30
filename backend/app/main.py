@@ -40,10 +40,13 @@ app.include_router(api_router)
 
 
 @app.get("/health")
+@app.get("/api/health")
 def health_check():
     return {
         "status": "ok",
         "app": settings.APP_NAME,
+        "version": app.version,
+        "env": settings.APP_ENV,
         "llm_provider": settings.LLM_PROVIDER,
         "gemini_model": settings.GEMINI_MODEL,
         "llm_configured": is_llm_configured(),
