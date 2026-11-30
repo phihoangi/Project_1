@@ -11,7 +11,7 @@ COPY . .
 RUN npm run typecheck && npm run build
 
 # Stage 2: Serve static SPA + reverse proxy /api to backend via Nginx
-FROM nginx:1.27-alpine
+FROM nginx:1.31-alpine
 
 RUN rm -f /etc/nginx/conf.d/default.conf
 COPY nginx.conf /etc/nginx/conf.d/default.conf
