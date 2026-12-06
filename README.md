@@ -20,4 +20,86 @@
 | **UC-08** | Hủy phiếu | Cư dân | Chỉ hủy được khi phiếu đang ở trạng thái `Mới tạo` (chưa được BQL tiếp nhận). |
 | **UC-09** | Quản lý phiếu phản ánh | BQL | Xem, lọc toàn bộ phiếu toàn khu theo phân khu/trạng thái và xem tệp đính kèm. |
 | **UC-10** | Cập nhật trạng thái phiếu | BQL | Chuyển trạng thái theo đúng luồng `Mới tạo → Đang xử lý → Hoàn thành`, bổ sung ghi chú xử lý. |
-| **UC-11** | Hỏi đáp nội quy khu đô thị | Cư dân, BQL | Truy xuất điều khoản nội quy (BM25) → gọi Gemini API trả lời kèm trích dẫn `[Đ.x]`; có lớp bảo vệ đầu vào và fallback khi mất kết nối. |
+| **UC-11** | Hỏi đáp nội quy khu đô thị | Cư dân, BQL | Truy xuất điều khoản nội quy (BM25) → gọi Gemini API trả lời kèm trích dẫn `[Đ.x]` (mở & highlight trực tiếp trên tệp PDF/DOCX gốc); có lớp bảo vệ 3 lớp và fallback khi mất kết nối. |
+
+---
+
+### 3. Yêu cầu môi trường
+
+- **Python**: `3.11+`
+- **Node.js**: `18+` (khuyến nghị `20+`) kèm `npm`
+- **Google Gemini API Key** (để sử dụng tính năng AI RAG `UC-11`; nếu chưa cấu hình, hệ thống vẫn hoạt động bình thường ở chế độ Fallback trả trực tiếp các điều khoản nội quy gốc).
+
+---
+
+### 4. Hướng dẫn cài đặt & khởi chạy dự án
+
+#### Bước 1: Cấu hình biến môi trường (`.env`)
+Sao chép tệp mẫu `.env.example` thành `.env` ở thư mục gốc dự án:
+
+**Windows (PowerShell):**
+```powershell
+Copy-Item .env.example .env
+```
+
+**macOS / Linux:**
+```bash
+cp .env.example .env
+```
+
+Mở tệp `.env` và cập nhật tối thiểu `JWT_SECRET` cùng `GEMINI_API_KEY`:
+```env
+JWT_SECRET=your-random-secret-key
+GEMINI_API_KEY=your-gemini-api-key-here
+GEMINI_MODEL=gemini-3.5-flash-lite
+MIN_BM25_SCORE=3.5
+```
+
+#### Bước 2: Cài đặt và khởi chạy Backend (FastAPI)
+Mở terminal tại **thư mục gốc dự án** (`Project_1/`):
+
+**Windows (PowerShell):**
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r backend/requirements.txt
+python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 --reload
+```
+
+**macOS / Linux:**
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r backend/requirements.txt
+python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 --reload
+```
+
+> Khi khởi chạy lần đầu, Backend sẽ tự động tạo cơ sở dữ liệu SQLite (`backend/app.db`) và nạp sẵn dữ liệu mẫu (tài khoản, căn hộ, 27 tiện ích).
+> - API Backend: `http://127.0.0.1:8000`
+> - Tài liệu API (Swagger UI): `http://127.0.0.1:8000/docs`
+
+#### Bước 3: Cài đặt và khởi chạy Frontend (React + Vite)
+Mở **một terminal thứ hai** tại thư mục gốc dự án:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Truy cập ứng dụng tại: **`http://localhost:5173`** (Vite đã cấu hình sẵn proxy `/api` và `/uploads` sang `http://127.0.0.1:8000`).
+
+---
+
+### 5. Tài khoản demo có sẵn
+
+| Vai trò | Tên đăng nhập | Mật khẩu | Mô tả |
+|---|---|---|---|
+| **Cư dân (đa căn hộ)** | `cudan.s203` | `Password123!` | Sở hữu 2 căn `S2.03-1208` (Sapphire 2) và `NT05-12` (Ngọc Trai) |
+| **Cư dân** | `cudan.s101` | `Password123!` | Căn hộ `S1.01-0805` (Sapphire 1) |
+| **Ban Quản Lý (BQL)** | `bql.admin` | `Admin123!` | Điều phối toàn bộ phiếu phản ánh & tái nạp kho nội quy AI |
+| **Cư dân (chưa gán căn)** | `cudan.noapt` | `Password123!` | Dùng kiểm thử trường hợp chưa được gán căn hộ |
+| **Cư dân (bị khóa)** | `cudan.locked` | `Password123!` | Dùng kiểm thử chặn đăng nhập tài khoản bị khóa (`403`) |
+
+---
+

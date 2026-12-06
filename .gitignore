@@ -41,3 +41,6 @@ pnpm-debug.log*
 .DS_Store
 Thumbs.db
 
+# Uploaded ticket media
+backend/uploads/tickets/*
+!backend/uploads/tickets/.gitkeep

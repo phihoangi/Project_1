@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <defs>
+    <clipPath id="op1-logo-clip">
+      <circle cx="50" cy="50" r="48" />
+    </clipPath>
+  </defs>
+  <g clip-path="url(#op1-logo-clip)">
+    <!-- Nền biển đêm (xám xanh đậm) -->
+    <circle cx="50" cy="50" r="48" fill="#464958" />
+
+    <!-- Mảng ánh nắng vàng phía trên -->
+    <path
+      d="M 0 0 H 100 V 24 C 76 14 56 14 40 21 C 28 26 16 30 0 28 Z"
+      fill="#F6C844"
+    />
+    <!-- Đường cong trắng mỏng chia lớp nắng -->
+    <path
+      d="M 14 16 C 36 4 56 6 82 21"
+      stroke="#FFFFFF"
+      stroke-width="2.2"
+      stroke-linecap="round"
+    />
+
+    <!-- Mảng sóng xanh da trời nhạt ở giữa -->
+    <path
+      d="M 0 29 C 18 31 32 25 46 19 C 62 13 79 16 100 25 V 52 C 83 47 71 37 56 32 C 39 26 20 30 0 43 Z"
+      fill="#D1EBFB"
+    />
+    <!-- Đường trắng ngăn vàng & xanh nhạt -->
+    <path
+      d="M 0 29 C 18 31 32 25 46 19 C 62 13 79 16 100 25"
+      stroke="#FFFFFF"
+      stroke-width="3"
+    />
+    <!-- Đường sóng trắng ngăn xanh nhạt & biển đậm -->
+    <path
+      d="M 0 43 C 20 30 39 26 56 32 C 71 37 83 47 100 52"
+      stroke="#FFFFFF"
+      stroke-width="3.6"
+    />
+
+    <!-- Lớp sóng trắng 1 (trên bên trái) -->
+    <path
+      d="M 0 48 C 18 42 35 43 56 51 L 52 55 C 34 49 19 45 0 51 Z"
+      fill="#FFFFFF"
+    />
+    <!-- Lớp sóng trắng 2 (đỉnh sóng chính vồng lên bên phải) -->
+    <path
+      d="M 2 66 C 22 67 39 53 56 47 C 70 42 83 48 100 59 V 64 C 83 52 70 47 56 51 C 41 56 24 70 3 69 Z"
+      fill="#FFFFFF"
+    />
+    <!-- Lớp sóng trắng 3 (dải sóng rộng phía dưới) -->
+    <path
+      d="M 8 76 C 28 65 56 62 94 72 L 92 76 C 56 68 32 71 13 83 Z"
+      fill="#FFFFFF"
+    />
+    <!-- Lớp sóng trắng 4 (sóng uốn sát đáy phải) -->
+    <path
+      d="M 21 76 C 37 72 49 77 64 82 C 73 85 80 86 87 86 L 84 89 C 74 90 62 88 49 82 C 37 76 29 75 21 76 Z"
+      fill="#FFFFFF"
+    />
+  </g>
+</svg>
